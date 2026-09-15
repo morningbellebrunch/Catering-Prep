@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Belle — Catering Prep Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════
+   MORNING BELLE — Liquid Glass on a living background
+   Catering Prep Tool, rebuilt to the current design principles
+   ══════════════════════════════════════════════════════════ */
+:root{
+  --mb-green:#99C961; --mb-yellow:#ffde5c; --mb-coral:#fc826d; --mb-teal:#3c5c68;
+  --mb-charcoal:#4d4d4d; --mb-amber:#fbaf41; --mb-sage:#9bc4bc; --mb-orange:#f46e3b;
+
+  --ink:       rgba(28,48,58,0.95);
+  --ink-soft:  rgba(50,80,92,0.62);
+  --ink-faint: rgba(60,92,104,0.42);
+  --hairline:  rgba(60,92,104,0.14);
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --r-lg:26px; --r-md:18px; --r-sm:13px; --r-xs:9px;
+
+  --glass-blur:    blur(8px) saturate(225%) brightness(1.08) contrast(1.04);
+  --glass-blur-lg: blur(30px) saturate(200%) brightness(1.08) contrast(1.03);
+  --glass-edge:
+    inset 0 0 0 1px rgba(255,255,255,0.5),
+    inset 0 2px 1px -1px rgba(255,255,255,1),
+    inset 0 -2px 2px -1px rgba(255,255,255,0.75),
+    inset 3px 0 6px -3px rgba(255,255,255,0.8),
+    inset -3px 0 6px -3px rgba(255,255,255,0.8),
+    inset 0 -9px 14px -10px rgba(60,92,104,0.4),
+    inset 0 9px 14px -10px rgba(60,92,104,0.22);
+  --lens-rim: conic-gradient(from 200deg,
+    rgba(255,255,255,.95), rgba(255,255,255,.15) 22%, rgba(60,92,104,.35) 50%,
+    rgba(255,255,255,.15) 78%, rgba(255,255,255,.95));
+
+  --ease-liquid: cubic-bezier(0.16, 1.1, 0.3, 1);
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --brand: 'Playfair Display', Georgia, serif;
+  --ui: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--mb-amber);outline-offset:2px}
+
+/* ── Layer 1, Canvas ─────────────────────────────────── */
+#sky{position:fixed;inset:0;z-index:-3;
+  background:linear-gradient(160deg,#f0f5f0,#e8f2f4 35%,#f5f7ee 70%,#faf8f0)}
+
+/* ── Layer 2, Orbs ───────────────────────────────────── */
+.blob{position:fixed;border-radius:50%;filter:blur(52px);opacity:.8;z-index:-2;pointer-events:none}
+#b1{width:38vmax;height:38vmax;left:-10vmax;top:-12vmax;background:var(--mb-green);animation:d1 13s ease-in-out infinite alternate}
+#b2{width:32vmax;height:32vmax;right:-9vmax;top:0;background:var(--mb-coral);animation:d2 15s ease-in-out infinite alternate}
+#b3{width:30vmax;height:30vmax;left:20vw;top:55vh;background:var(--mb-sage);animation:d3 14s ease-in-out infinite alternate}
+#b4{width:26vmax;height:26vmax;right:6vw;bottom:-10vmax;background:var(--mb-amber);animation:d4 12s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(6vw,5vh) scale(1.08)}}
+@keyframes d2{to{transform:translate(-5vw,7vh) scale(1.1)}}
+@keyframes d3{to{transform:translate(4vw,-5vh) scale(1.06)}}
+@keyframes d4{to{transform:translate(-4vw,-4vh) scale(1.1)}}
+
+/* ── Layer 3, Grain ──────────────────────────────────── */
+#grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.5'/></svg>")}
+
+/* ── Layer 4, Glass ──────────────────────────────────── */
+.glass{position:relative;background:linear-gradient(158deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.34) 44%,rgba(255,255,255,.48) 100%);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:none;border-radius:var(--r-md);box-shadow:var(--glass-edge),0 18px 40px -22px rgba(60,92,104,.4);overflow:hidden}
+.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;
+  background:var(--lens-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+          mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+.glass::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),transparent 60%);
+  opacity:0;transition:opacity .45s ease}
+.glass:hover::before{opacity:1}
+.glass>*{position:relative;z-index:1}
+.glass-lg{backdrop-filter:var(--glass-blur-lg);-webkit-backdrop-filter:var(--glass-blur-lg)}
+
+/* ── App shell ───────────────────────────────────────── */
+.app{display:flex;flex-direction:column;min-height:100vh}
+
+.top-bar{position:sticky;top:0;z-index:60;padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-radius:0}
+.top-bar-title{font-family:var(--brand);font-weight:700;font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.top-bar-sub{font-size:11.5px;color:var(--ink-soft);margin-top:3px}
+
+.tabs{display:flex;gap:4px;padding:14px 24px 0;flex-wrap:wrap}
+.tab-btn{padding:9px 20px;font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.01em;
+  background:rgba(255,255,255,.32);color:var(--ink-soft);border:none;border-radius:999px;cursor:pointer;
+  backdrop-filter:blur(6px) saturate(200%);-webkit-backdrop-filter:blur(6px) saturate(200%);
+  box-shadow:var(--glass-edge);transition:color .2s ease,transform .16s var(--ease-liquid),background .2s ease}
+.tab-btn:hover:not(.active){color:var(--ink);transform:translateY(-1px)}
+.tab-btn.active{color:#fff;background:linear-gradient(160deg,var(--mb-teal),#2f4a54)}
+.tab-btn:active{transform:scale(.96)}
+
+.panel{display:none;padding:20px 24px 60px}
+.panel.active{display:block}
+
+/* ── Section framing ─────────────────────────────────── */
+.eyebrow{font-family:var(--ui);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-soft);display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mb-green);flex:0 0 6px}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--hairline)}
+
+/* ── Order Info Bar ───────────────────────────────────── */
+.order-info-bar{display:flex;gap:16px;flex-wrap:wrap;padding:18px 20px;margin-bottom:20px;
+  align-items:flex-end;max-width:920px}
+.order-info-field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:160px}
+.order-info-field label{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
+.order-info-input{height:36px;padding:0 12px;border:none;border-radius:var(--r-xs);
+  font:inherit;font-size:13px;font-weight:500;color:var(--ink);
+  background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--hairline);width:100%;
+  transition:background .2s,box-shadow .2s}
+.order-info-input:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--mb-teal)}
+.order-info-divider{width:1px;background:var(--hairline);align-self:stretch;margin:0 2px}
+
+.plates-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;height:36px;padding:0 12px;
+  border-radius:var(--r-xs);background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--hairline);
+  font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;user-select:none;transition:background .15s,box-shadow .15s}
+.plates-toggle:has(input:checked){background:rgba(153,201,97,.24);box-shadow:inset 0 0 0 1.5px var(--mb-green);color:#3B6D11}
+.plates-toggle input{accent-color:var(--mb-teal);width:15px;height:15px;cursor:pointer}
+
+/* ── Buttons ──────────────────────────────────────────── */
+.btn{padding:10px 20px;border-radius:999px;border:none;font:inherit;font-size:12.5px;font-weight:700;
+  letter-spacing:.01em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  transition:transform .16s var(--ease-liquid),background .2s,box-shadow .2s;min-height:40px}
+.btn-primary{background:linear-gradient(160deg,var(--mb-teal),#2f4a54);color:#fff;box-shadow:0 10px 22px -12px rgba(60,92,104,.6)}
+.btn-primary:hover{transform:translateY(-1px) scale(1.02)}
+.btn-green{background:linear-gradient(160deg,var(--mb-green),#7fb43f);color:#1d3308;box-shadow:0 10px 22px -12px rgba(153,201,97,.6)}
+.btn-green:hover{transform:translateY(-1px) scale(1.02)}
+.btn-ghost{background:rgba(255,255,255,.5);color:var(--ink);box-shadow:inset 0 0 0 1px var(--hairline)}
+.btn-ghost:hover{background:rgba(255,255,255,.75)}
+.btn:active{transform:scale(.95)}
+.selected-count{font-size:12px;font-weight:600;color:var(--ink-soft)}
+.order-actions{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.checklist-actions{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+
+/* ── Order grid, category glass cards ────────────────── */
+.order-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;max-width:1180px}
+.cat-card{display:flex;flex-direction:column}
+.cat-header{padding:11px 16px;font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:8px}
+.cat-header .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.85)}
+
+.dish-row{display:flex;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid var(--hairline);flex-wrap:wrap}
+.dish-row:first-of-type{border-top:none}
+.dish-name{flex:1;font-size:12.5px;color:var(--ink);min-width:110px}
+
+.qty-wrap{display:flex;align-items:center;gap:6px}
+.qty-btn{width:28px;height:28px;border-radius:999px;border:none;background:rgba(255,255,255,.6);
+  box-shadow:inset 0 0 0 1px var(--hairline);font-size:15px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:var(--mb-teal);line-height:1;
+  transition:transform .14s var(--ease-liquid),background .15s}
+.qty-btn:hover{background:#fff;transform:scale(1.08)}
+.qty-btn:active{transform:scale(.9)}
+.qty-input{width:38px;height:30px;text-align:center;border:none;border-radius:var(--r-xs);
+  font:inherit;font-size:13px;font-weight:700;color:var(--mb-teal);background:rgba(153,201,97,.16);
+  box-shadow:inset 0 0 0 1px rgba(153,201,97,.4);-moz-appearance:textfield}
+.qty-input::-webkit-outer-spin-button,.qty-input::-webkit-inner-spin-button{-webkit-appearance:none}
+
+/* wrap conversion chip, used on salads and Gardener's bowls */
+.wrap-chip{padding:5px 12px;border-radius:999px;border:none;font:inherit;font-size:10.5px;font-weight:700;
+  letter-spacing:.02em;cursor:pointer;white-space:nowrap;color:var(--ink-soft);
+  background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--hairline);
+  transition:background .18s,color .18s,box-shadow .18s,transform .16s var(--ease-liquid)}
+.wrap-chip:hover{transform:translateY(-1px)}
+.wrap-chip.on{background:linear-gradient(160deg,var(--mb-amber),#e8962a);color:#4a2c00;
+  box-shadow:0 6px 14px -8px rgba(251,175,65,.7)}
+.wrap-chip .ico{margin-right:3px}
+
+/* ── Category comment box ─────────────────────────────── */
+.cat-comment{padding:10px 16px 14px;border-top:1px solid var(--hairline)}
+.cat-comment label{display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:5px}
+.cat-comment textarea{width:100%;min-height:44px;resize:vertical;border:none;border-radius:var(--r-xs);
+  padding:8px 10px;font:inherit;font-size:12px;color:var(--ink);background:rgba(255,255,255,.5);
+  box-shadow:inset 0 0 0 1px var(--hairline)}
+.cat-comment textarea:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--mb-teal)}
+
+.final-comment{max-width:1180px;margin-top:20px;padding:18px 20px}
+.final-comment label{display:block;font-family:var(--ui);font-size:10.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.final-comment textarea{width:100%;min-height:70px;resize:vertical;border:none;border-radius:var(--r-xs);
+  padding:10px 12px;font:inherit;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.5);
+  box-shadow:inset 0 0 0 1px var(--hairline)}
+.final-comment textarea:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--mb-teal)}
+
+/* ── Build sheet ──────────────────────────────────────── */
+.build-cat-group{margin-bottom:26px}
+.build-cat-title{font-family:var(--ui);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;padding:10px 16px;border-radius:var(--r-md) var(--r-md) 0 0;display:flex;align-items:center;gap:8px}
+.build-section{margin-top:0}
+.build-dish-header{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;
+  background:rgba(255,255,255,.4);font-size:11.5px;font-weight:700;color:var(--ink)}
+.build-dish-header .qty-badge{background:rgba(60,92,104,.14);padding:2px 9px;border-radius:999px;font-size:10px;color:var(--mb-teal)}
+.build-table{width:100%;border-collapse:collapse}
+.build-table th{background:rgba(255,255,255,.4);font-size:9.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--ink-soft);padding:6px 14px;text-align:left;border-top:1px solid var(--hairline)}
+.build-table th.r{text-align:right}
+.build-table td{padding:7px 14px;font-size:12px;border-top:1px solid var(--hairline);color:var(--ink)}
+.build-table tr:nth-child(even) td{background:rgba(255,255,255,.22)}
+.build-table td.r{text-align:right;font-weight:600}
+.build-table td.total{color:var(--mb-teal);font-weight:700;text-align:right}
+
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:9.5px;font-weight:700}
+.badge-ingredient{background:rgba(153,201,97,.22);color:#3B6D11}
+.badge-container{background:rgba(156,196,188,.3);color:#1f5347}
+.badge-utensil{background:rgba(251,175,65,.26);color:#8a5108}
+.badge-optional{background:rgba(77,77,77,.14);color:#4d4d4d}
+
+.build-cat-comment,.checklist-cat-comment{padding:10px 16px;font-size:12px;color:var(--ink-soft);
+  border-top:1px solid var(--hairline);border-radius:0 0 var(--r-md) var(--r-md)}
+.build-cat-comment b,.checklist-cat-comment b{color:var(--ink);font-weight:700;margin-right:4px}
+
+.summary-section{margin-top:26px}
+.summary-header{padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(160deg,var(--mb-teal),#2f4a54)}
+.summary-sub-header{padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.summary-utensil-hdr{background:linear-gradient(160deg,var(--mb-amber),#c9860f)}
+.summary-container-hdr{background:linear-gradient(160deg,var(--mb-sage),#5e9184)}
+.summary-row{display:flex;align-items:center;padding:7px 16px;border-top:1px solid var(--hairline);gap:10px}
+.summary-row:nth-child(even){background:rgba(255,255,255,.22)}
+.summary-name{flex:1;font-size:12px;color:var(--ink)}
+.summary-total{font-size:13px;font-weight:700;color:var(--mb-teal);min-width:40px;text-align:right}
+
+.final-comment-print{max-width:900px;margin-top:26px;padding:16px 18px}
+.final-comment-print .eyebrow{margin-bottom:8px}
+.final-comment-print p{font-size:12.5px;color:var(--ink);line-height:1.6;white-space:pre-wrap}
+.final-comment-print p.empty{color:var(--ink-faint);font-style:italic}
+
+.empty-build{text-align:center;padding:52px 24px;color:var(--ink-soft)}
+.empty-build .icon{font-size:32px;margin-bottom:10px}
+.empty-build p{font-size:14px;margin-bottom:6px;color:var(--ink)}
+.empty-build small{font-size:12px;opacity:.7}
+
+/* ── Bag checklist ────────────────────────────────────── */
+.checklist-dish{margin-bottom:18px}
+.checklist-dish-header{padding:9px 16px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;border-radius:var(--r-md) var(--r-md) 0 0;display:flex;align-items:center;justify-content:space-between}
+.checklist-items{background:rgba(255,255,255,.32)}
+.check-row{display:flex;align-items:center;gap:12px;padding:9px 16px;border-top:1px solid var(--hairline);
+  cursor:pointer;transition:background .12s}
+.check-row:hover{background:rgba(153,201,97,.12)}
+.check-row.checked{background:rgba(153,201,97,.28) !important}
+.check-row.checked .check-item-name{text-decoration:line-through;color:#3B6D11}
+.check-row.checked .check-qty{color:#3B6D11}
+.check-box{width:20px;height:20px;border-radius:6px;flex-shrink:0;background:rgba(255,255,255,.7);
+  box-shadow:inset 0 0 0 1.5px var(--hairline);display:flex;align-items:center;justify-content:center;
+  transition:background .15s,box-shadow .15s}
+.check-row.checked .check-box{background:var(--mb-green);box-shadow:inset 0 0 0 1.5px var(--mb-green)}
+.check-box-tick{display:none;color:#fff;font-size:12px;font-weight:700}
+.check-row.checked .check-box-tick{display:block}
+.check-item-name{flex:1;font-size:12.5px;color:var(--ink)}
+.check-qty{font-size:12.5px;font-weight:700;color:var(--mb-teal);min-width:40px;text-align:right}
+.tort-badge{font-size:10px;font-weight:700;background:rgba(251,175,65,.26);color:#8a5108;padding:2px 9px;border-radius:999px}
+
+.checklist-progress{padding:16px 22px;display:flex;align-items:center;gap:22px;margin-bottom:18px;flex-wrap:wrap}
+.progress-stat{text-align:center}
+.progress-stat .num{font-family:var(--brand);font-size:24px;font-weight:700}
+.progress-stat .lbl{font-size:9.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.stat-green{color:#3B6D11}
+.stat-coral{color:#c24f38}
+.stat-teal{color:var(--mb-teal)}
+.progress-bar-wrap{flex:1;min-width:140px}
+.progress-bar-track{height:7px;background:var(--hairline);border-radius:4px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--mb-green),#7fb43f);border-radius:4px;transition:width .3s var(--ease-out)}
+.progress-pct{font-size:11px;color:var(--ink-soft);margin-top:5px;text-align:right}
+
+/* ── Order header printed on Build Sheet and Checklist ── */
+.print-order-header{padding:14px 20px;margin-bottom:18px;max-width:920px;border-radius:var(--r-md)}
+.print-order-header .poh-title{font-family:var(--brand);font-size:15px;font-weight:700;color:var(--mb-teal);margin-bottom:8px}
+.print-order-header .poh-meta{display:flex;gap:0;flex-wrap:wrap}
+.print-order-header .poh-meta-item{display:flex;flex-direction:column;padding:0 20px 0 0;margin-right:20px;
+  border-right:1px solid var(--hairline);margin-bottom:2px}
+.print-order-header .poh-meta-item:last-child{border-right:none;padding-right:0;margin-right:0}
+.print-order-header .poh-meta-item .poh-label{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:2px}
+.print-order-header .poh-meta-item .poh-value{font-size:13px;font-weight:600;color:var(--ink);min-width:60px}
+.print-order-header .poh-meta-item .poh-value.empty{color:var(--ink-faint);font-weight:400;font-style:italic}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media(max-width:640px){
+  .top-bar{padding:14px 16px}
+  .tabs{padding:12px 16px 0}
+  .panel{padding:16px 16px 48px}
+  .order-grid{grid-template-columns:1fr}
+  .order-info-bar{padding:14px}
+}
+
+/* ── Print ────────────────────────────────────────────── */
+@media print{
+  #sky,.blob,#grain{display:none!important}
+  body{background:#fff;font-size:11px}
+  .tabs,.top-bar,.order-actions,.checklist-actions,.btn,.qty-btn,.qty-wrap,.cat-comment,.final-comment,.order-info-bar{display:none!important}
+  .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    background:#fff!important;box-shadow:none!important;border:1px solid var(--hairline)!important}
+  .glass::after,.glass::before{display:none!important}
+  .panel{display:block!important;padding:0}
+  #panel-order{display:none!important}
+  .checklist-progress,.build-cat-group,.checklist-dish{break-inside:avoid}
+  * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="sky"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><div class="blob" id="b4"></div><div id="grain"></div>
+<div class="app">
+
+  <div class="top-bar glass">
+    <div>
+      <div class="top-bar-title">Morning Belle <span style="color:var(--mb-green)">Catering</span></div>
+      <div class="top-bar-sub">Select items on Order Entry, then view Build Sheet and Bag Checklist</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('order')">Order Entry</button>
+    <button class="tab-btn" onclick="switchTab('build')">Build Sheet</button>
+    <button class="tab-btn" onclick="switchTab('checklist')">Bag Checklist</button>
+  </div>
+
+  <!-- ══ TAB 1: ORDER ENTRY ══════════════════════════════ -->
+  <div id="panel-order" class="panel active">
+    <div class="order-info-bar glass">
+      <div class="order-info-field">
+        <label for="order-name">Catering Name</label>
+        <input class="order-info-input" id="order-name" type="text" placeholder="e.g. Smith Wedding" oninput="updatePrintHeaders()">
+      </div>
+      <div class="order-info-divider"></div>
+      <div class="order-info-field">
+        <label for="order-date">Date</label>
+        <input class="order-info-input" id="order-date" type="date" oninput="updatePrintHeaders()">
+      </div>
+      <div class="order-info-divider"></div>
+      <div class="order-info-field">
+        <label for="order-time">Time Due</label>
+        <input class="order-info-input" id="order-time" type="time" oninput="updatePrintHeaders()">
+      </div>
+      <div class="order-info-divider"></div>
+      <div class="order-info-field" style="min-width:100px;max-width:120px">
+        <label for="order-guests">Guests</label>
+        <input class="order-info-input" id="order-guests" type="number" min="0" placeholder="0" oninput="updatePrintHeaders()">
+      </div>
+      <div class="order-info-divider"></div>
+      <div class="order-info-field" style="min-width:190px;flex:0">
+        <label>&nbsp;</label>
+        <label class="plates-toggle">
+          <input type="checkbox" id="plates-check" onchange="updatePrintHeaders()">
+          <span class="plates-toggle-label">Plates &amp; Silverware</span>
+        </label>
+      </div>
+    </div>
+    <div class="order-actions">
+      <button class="btn btn-primary" onclick="switchTab('build')">View Build Sheet →</button>
+      <button class="btn btn-ghost" onclick="clearAll()">Clear All</button>
+      <span class="selected-count" id="selected-count">0 items selected</span>
+    </div>
+    <div class="order-grid" id="order-grid"></div>
+
+    <div class="final-comment glass">
+      <label for="final-comment-input">Notes for the whole order</label>
+      <textarea id="final-comment-input" placeholder="Anything the kitchen or bagger should know before this order goes out..." oninput="setFinalComment(this.value)"></textarea>
+    </div>
+  </div>
+
+  <!-- ══ TAB 2: BUILD SHEET ══════════════════════════════ -->
+  <div id="panel-build" class="panel">
+    <div class="print-order-header glass" id="poh-build">
+      <div class="poh-title">Morning Belle — Catering Build Sheet</div>
+      <div class="poh-meta">
+        <div class="poh-meta-item">
+          <span class="poh-label">Catering Name</span>
+          <span class="poh-value empty" id="poh-build-name">—</span>
+        </div>
+        <div class="poh-meta-item">
+          <span class="poh-label">Date</span>
+          <span class="poh-value empty" id="poh-build-date">—</span>
+        </div>
+        <div class="poh-meta-item">
+          <span class="poh-label">Time Due</span>
+          <span class="poh-value empty" id="poh-build-time">—</span>
+        </div>
+        <div class="poh-meta-item">
+          <span class="poh-label">Guests</span>
+          <span class="poh-value empty" id="poh-build-guests">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-actions">
+      <button class="btn btn-green" onclick="printBuild()">Print / Save PDF</button>
+      <button class="btn btn-ghost" onclick="switchTab('order')">← Back to Order</button>
+    </div>
+    <div id="build-content"></div>
+  </div>
+
+  <!-- ══ TAB 3: BAG CHECKLIST ════════════════════════════ -->
+  <div id="panel-checklist" class="panel">
+    <div class="print-order-header glass" id="poh-checklist">
+      <div class="poh-title">Morning Belle — Catering Bag Checklist</div>
+      <div class="poh-meta">
+        <div class="poh-meta-item">
+          <span class="poh-label">Catering Name</span>
+          <span class="poh-value empty" id="poh-checklist-name">—</span>
+        </div>
+        <div class="poh-meta-item">
+          <span class="poh-label">Date</span>
+          <span class="poh-value empty" id="poh-checklist-date">—</span>
+        </div>
+        <div class="poh-meta-item">
+          <span class="poh-label">Time Due</span>
+          <span class="poh-value empty" id="poh-checklist-time">—</span>
+        </div>
+        <div class="poh-meta-item">
+          <span class="poh-label">Guests</span>
+          <span class="poh-value empty" id="poh-checklist-guests">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="checklist-actions">
+      <button class="btn btn-green" onclick="printChecklist()">Print / Save PDF</button>
+      <button class="btn btn-ghost" onclick="uncheckAll()">Uncheck All</button>
+      <button class="btn btn-ghost" onclick="switchTab('order')">← Back to Order</button>
+    </div>
+    <div id="checklist-progress-bar"></div>
+    <div id="checklist-content"></div>
+  </div>
+
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────
+const CAT_COLORS = {
+  Beverage:     { bg: 'linear-gradient(160deg,#3c5c68,#2f4a54)', fg:'#ffffff' },
+  Bowl:         { bg: 'linear-gradient(160deg,#99C961,#7fb43f)', fg:'#1d3308' },
+  "Gardener's": { bg: 'linear-gradient(160deg,#f46e3b,#d9581f)', fg:'#ffffff' },
+  Griddle:      { bg: 'linear-gradient(160deg,#fbaf41,#e0932a)', fg:'#4a2c00' },
+  Handheld:     { bg: 'linear-gradient(160deg,#fc826d,#e5654d)', fg:'#ffffff' },
+  Pastry:       { bg: 'linear-gradient(160deg,#ffde5c,#e8c633)', fg:'#4a3b00' },
+  Side:         { bg: 'linear-gradient(160deg,#4d4d4d,#363636)', fg:'#ffffff' },
+  Superfood:    { bg: 'linear-gradient(160deg,#9bc4bc,#6d9c92)', fg:'#0f3a32' },
+};
+
+/* added to any dish's items when its wrap chip is switched on, salads and Gardener's bowls alike */
+const WRAP_ITEMS = [
+  { name: 'Flour Tortillas 6"', cat: 'Optional', base: 18, unit: 'each' },
+  { name: 'Corn Tortillas 6" (if corn ordered)', cat: 'Optional', base: 36, unit: 'each' },
+  { name: '9x9 Clam Shell (tortilla wrap)', cat: 'Optional', base: 1, unit: 'each' },
+  { name: 'Black Plastic Tongs (tortillas)', cat: 'Optional', base: 1, unit: 'each' },
+];
+
+const DISHES = [
+  // BEVERAGES
+  { id:'drip_coffee', name:'Drip Coffee', cat:'Beverage',
+    items:[['Regular or Decaf Coffee','Ingredient',96,'oz'],['Assorted Sugar Packets','Ingredient',26,'each'],['Coffee Stirrers','Ingredient',12,'each']],
+    containers:[['Joe To Go Container','Container',1,'each'],['10 oz White Coffee Cups','Container',12,'each'],['Black Coffee Lids','Container',12,'each'],['Extra Coffee Cup w/Lid (sugar storage)','Container',1,'each'],['Plastic Portion Bag (stirrers)','Container',1,'each']],
+    utensils:[]},
+  { id:'iced_tea', name:'Iced Tea', cat:'Beverage',
+    items:[['Iced Tea','Ingredient',64,'oz']],
+    containers:[['Cold Beverage Bag','Container',1,'each']],
+    utensils:[['9 oz Clear Plastic Cups','Utensil',8,'each']]},
+  { id:'natalies_juice', name:"Natalie's Juice", cat:'Beverage',
+    items:[["Natalie's Juice (customer choice)",'Ingredient',1,'bottle']],
+    containers:[['Product Bottle','Container',1,'each']],
+    utensils:[['9 oz Plastic Cup (per bottle)','Utensil',1,'each']]},
+  { id:'orange_juice', name:'Orange Juice', cat:'Beverage',
+    items:[['Orange Juice','Ingredient',64,'oz']],
+    containers:[['Cold Beverage Bag','Container',1,'each']],
+    utensils:[['9 oz Clear Plastic Cups','Utensil',8,'each']]},
+
+  // BOWLS
+  { id:'belle_salad', name:'Belle Salad', cat:'Bowl', tortillas:true,
+    items:[['Spring Mix Lettuce','Ingredient',7,'oz'],['Cherry Tomatoes (halved)','Ingredient',8,'oz'],['Roasted Artichoke Hearts','Ingredient',8,'oz'],['Avocado (sliced)','Ingredient',2,'each'],['Quinoa','Ingredient',6,'oz'],['NEW Citrus Vinaigrette','Ingredient',10,'oz']],
+    containers:[['160 oz Black Bowl & Lid','Container',1,'each'],['To-go Soup Cup (dressing)','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Black Plastic Ladle','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'berry_bliss', name:'Berry Bliss Spinach Salad', cat:'Bowl', tortillas:true,
+    items:[['Baby Spinach','Ingredient',9,'oz'],['Strawberries (quartered)','Ingredient',6,'oz'],['Blueberries','Ingredient',6,'oz'],['Pickled Red Onions','Ingredient',3,'oz'],['Goat Cheese Crumbles','Ingredient',3,'oz'],['Candied Pecans','Ingredient',2,'oz'],['Balsamic Vinaigrette','Ingredient',10,'oz']],
+    containers:[['160 oz Black Bowl & Lid','Container',1,'each'],['To-go Soup Cup (dressing)','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Black Plastic Ladle','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'caesar_salad', name:'Caesar Salad', cat:'Bowl', tortillas:true,
+    items:[['Chopped Romaine','Ingredient',16,'oz'],['Parmesan Shredded','Ingredient',5,'oz'],['Caesar Dressing (on side)','Ingredient',12,'oz'],['Foccacia Croutons (on side)','Ingredient',1.25,'cups']],
+    containers:[['160 oz Black Bowl & Lid','Container',1,'each'],['To-go Soup Cup (dressing)','Container',1,'each'],['6x6 Clam Shell (croutons)','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Black Plastic Ladle','Utensil',1,'each'],['Small Black Spoon (croutons)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+
+  // GARDENER'S
+  { id:'burnt_ends', name:"Gardener's — Burnt Ends", cat:"Gardener's", tortillas:true,
+    items:[["Liquid Butter (eggs)",'Ingredient',3,'oz'],['Omelet Mix / Egg Whites','Ingredient',20,'oz'],['Canola Oil (flattop)','Ingredient',2,'oz'],['Breakfast Potatoes (NEW)','Ingredient',20,'oz'],['Pork Ends Shredded (3oz each)','Ingredient',4,'each'],['Roasted Red Peppers','Ingredient',4,'oz'],['Sauteed Mushrooms','Ingredient',5,'oz'],['Bourbon Glaze','Ingredient',5,'oz'],['Provolone Cheese Sliced','Ingredient',5,'slices'],['Smoky Sriracha Sour Cream (side)','Ingredient',6,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['To-go Soup Cup (sour cream)','Container',1,'each']],
+    utensils:[['Black Plastic Serving Spoon','Utensil',1,'each'],['Small Black Spoon (sauce)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'chicken_ranch', name:"Gardener's — Chicken Ranch", cat:"Gardener's", tortillas:true,
+    items:[["Liquid Butter (eggs)",'Ingredient',3,'oz'],['Omelet Mix / Egg Whites','Ingredient',20,'oz'],['Canola Oil (flattop)','Ingredient',2,'oz'],['Breakfast Potatoes (NEW)','Ingredient',20,'oz'],['Chicken Diced (portioned)','Ingredient',10,'oz'],['Bacon (Cooked, Chopped)','Ingredient',5,'oz'],['Provolone Cheese Sliced','Ingredient',5,'slices'],['Sundried Tomatoes (chopped)','Ingredient',1.5,'oz'],['Scallions (sliced thin)','Ingredient',1,'oz'],['Ranch (side)','Ingredient',6,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['To-go Soup Cup (ranch)','Container',1,'each']],
+    utensils:[['Black Plastic Serving Spoon','Utensil',1,'each'],['Small Black Spoon (sauce)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'chorizo', name:"Gardener's — Chorizo", cat:"Gardener's", tortillas:true,
+    items:[["Liquid Butter (eggs)",'Ingredient',4,'oz'],['Omelet Mix / Egg Whites','Ingredient',20,'oz'],['Canola Oil (flattop)','Ingredient',2,'oz'],['Breakfast Potatoes (NEW)','Ingredient',20,'oz'],['NEW Chorizo','Ingredient',10,'oz'],['Roasted Corn','Ingredient',5,'oz'],['Poblano Peppers Cooked','Ingredient',4,'oz'],['Pepperjack Cheese Shredded','Ingredient',5,'oz'],['Smoky Sriracha Sour Cream (side)','Ingredient',6,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['To-go Soup Cup (sour cream)','Container',1,'each']],
+    utensils:[['Black Plastic Serving Spoon','Utensil',1,'each'],['Small Black Spoon (sauce)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'farmhand', name:"Gardener's — Farmhand", cat:"Gardener's", tortillas:true,
+    items:[["Liquid Butter (eggs)",'Ingredient',3,'oz'],['Omelet Mix / Egg Whites','Ingredient',20,'oz'],['Canola Oil (flattop)','Ingredient',2,'oz'],['Breakfast Potatoes (NEW)','Ingredient',20,'oz'],['Corned Beef','Ingredient',8,'oz'],['Caramelized Onions','Ingredient',5,'oz'],['Roasted Red Peppers','Ingredient',5,'oz'],['Pepper Jack Shredded','Ingredient',6,'oz'],['Peppercorn Gravy (side)','Ingredient',10,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['To-go Soup Cup (gravy)','Container',1,'each']],
+    utensils:[['Black Plastic Serving Spoon','Utensil',1,'each'],['Small Black Spoon (gravy)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'garden_grain', name:"Gardener's — Garden Grain", cat:"Gardener's", tortillas:true,
+    items:[["Liquid Butter (eggs)",'Ingredient',3,'oz'],['Omelet Mix / Egg Whites','Ingredient',20,'oz'],['Canola Oil (flattop)','Ingredient',2,'oz'],['Quinoa','Ingredient',2.5,'cups'],['Sweet Potatoes','Ingredient',6,'oz'],['Caramelized Onions','Ingredient',4,'oz'],['Sriracha Honey Glaze','Ingredient',4,'oz'],['Sauteed Mushrooms','Ingredient',5,'oz'],['Cherry Tomatoes (halved)','Ingredient',5,'oz'],['Avocado Smashed NEW (side)','Ingredient',6,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['To-go Soup Cup (avocado)','Container',1,'each']],
+    utensils:[['Black Plastic Serving Spoon','Utensil',1,'each'],['Small Black Spoon (avocado)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'meat_lovers', name:"Gardener's — Meat Lovers", cat:"Gardener's", tortillas:true,
+    items:[["Liquid Butter (eggs)",'Ingredient',3,'oz'],['Omelet Mix / Egg Whites','Ingredient',20,'oz'],['Canola Oil (flattop)','Ingredient',2,'oz'],['Breakfast Potatoes (NEW)','Ingredient',20,'oz'],['Bacon (Cooked, Chopped)','Ingredient',5,'oz'],['Ham (Shredded)','Ingredient',5,'oz'],['Sausage Crumbles','Ingredient',5,'oz'],['Cheddar Cheese Shredded','Ingredient',3.5,'oz'],['Pepper Jack Shredded','Ingredient',3.5,'oz'],['Smoky Sriracha Sour Cream (side)','Ingredient',5,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['To-go Soup Cup (sour cream)','Container',1,'each']],
+    utensils:[['Black Plastic Serving Spoon','Utensil',1,'each'],['Small Black Spoon (sauce)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'sunrise_classic', name:"Gardener's — Sunrise Classic", cat:"Gardener's", tortillas:true,
+    items:[["Liquid Butter (eggs)",'Ingredient',3,'oz'],['Omelet Mix / Egg Whites','Ingredient',20,'oz'],['Canola Oil (flattop)','Ingredient',2,'oz'],['Breakfast Potatoes (NEW)','Ingredient',20,'oz'],['Cheddar Cheese Shredded','Ingredient',6,'oz'],['Bacon or Sausage Patties','Ingredient',10,'each']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each']],
+    utensils:[['Black Plastic Serving Spoon','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'truffled_mushroom', name:"Gardener's — Truffled Mushroom", cat:"Gardener's", tortillas:true,
+    items:[["Liquid Butter (eggs)",'Ingredient',3,'oz'],['Omelet Mix / Egg Whites','Ingredient',20,'oz'],['Canola Oil (flattop)','Ingredient',2,'oz'],['Breakfast Potatoes (NEW)','Ingredient',20,'oz'],['Caramelized Onions','Ingredient',3,'oz'],['Roasted Pebble Creek Mushrooms','Ingredient',4,'oz'],['Sauteed Mushrooms','Ingredient',6,'oz'],['Baby Spinach','Ingredient',1.25,'oz'],['Goat Cheese Crumbles','Ingredient',3,'oz'],['White Truffle Oil','Ingredient',12,'drops'],['Cherry Tomatoes (halved)','Ingredient',5,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each']],
+    utensils:[['Black Plastic Serving Spoon','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+
+  // GRIDDLE
+  { id:'buttermilk_pancakes', name:'Buttermilk Pancakes', cat:'Griddle',
+    items:[['Liquid Butter','Ingredient',2,'oz'],['Pancake Miniature (2oz each)','Ingredient',16,'each'],['Powdered Sugar Garnish','Ingredient',1,'each'],['Syrup (side)','Ingredient',12,'oz'],['Whipped Butter (side)','Ingredient',5,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['To-go Soup Cups (syrup + butter)','Container',2,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Small Black Spoon (syrup)','Utensil',1,'each'],['Black Plastic Knife (butter)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']],
+    optional:[['Blueberry Halves or Chocolate Chips','Optional',5,'oz']]},
+  { id:'crfr_toast', name:'Cinnamon Roll French Toast', cat:'Griddle',
+    items:[['Liquid Butter','Ingredient',2,'oz'],['Cinnamon Roll Halves','Ingredient',12,'each'],['French Toast Batter','Ingredient',14,'oz'],['Maple Cream Cheese Frosting','Ingredient',4,'each'],['Candied Pecans','Ingredient',1.5,'oz'],['Strawberries','Ingredient',3,'oz'],['Blueberries','Ingredient',3,'oz'],['Powdered Sugar Garnish','Ingredient',1,'each'],['Whipped Butter (side)','Ingredient',4,'oz'],['Maple Syrup (side)','Ingredient',8,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['To-go Soup Cups (syrup + butter)','Container',2,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Small Black Spoon (syrup)','Utensil',1,'each'],['Black Plastic Knife (butter)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'french_toast', name:'French Toast', cat:'Griddle',
+    items:[['Liquid Butter','Ingredient',2,'oz'],['Brioche Bread (1.25" cut)','Ingredient',6,'slices'],['French Toast Batter','Ingredient',12,'oz'],['Powdered Sugar Garnish','Ingredient',1,'each'],['Syrup (side)','Ingredient',10,'oz'],['Whipped Butter (side)','Ingredient',4,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['To-go Soup Cups (syrup + butter)','Container',2,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Small Black Spoon (syrup)','Utensil',1,'each'],['Black Plastic Knife (butter)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']],
+    optional:[['Banana Pudding','Optional',12,'oz'],['Strawberries (quartered)','Optional',6,'oz'],['Soup Cup (banana pudding)','Optional',1,'each'],['Extra Small Black Spoon','Optional',1,'each']]},
+
+  // HANDHELDS
+  { id:'goat_cheese_wrap', name:'Goat Cheese Mushroom Wrap', cat:'Handheld',
+    items:[['12" Flour Tortilla','Ingredient',3,'each'],['Canola Oil','Ingredient',1,'oz'],['Sauteed Mushrooms','Ingredient',6,'oz'],['Roasted Pebble Creek Mushrooms','Ingredient',4,'oz'],['Baby Spinach','Ingredient',3,'oz'],['Goat Cheese Crumbles','Ingredient',4.5,'oz'],['Tomato (sliced)','Ingredient',5,'each'],['Balsamic Glaze','Ingredient',2,'oz'],['Scallions (sliced thin)','Ingredient',1,'oz'],['Chips (side)','Ingredient',6,'oz']],
+    containers:[['16" Catering Tray & Dome Lid','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'mb_wrap', name:'Morning Belle Wrap', cat:'Handheld',
+    items:[['12" Flour Tortilla','Ingredient',3,'each'],['Chicken Diced (2oz portions)','Ingredient',6,'each'],['Chopped Bacon','Ingredient',4,'oz'],['Water (steaming)','Ingredient',2,'oz'],['Pepper Jack Shredded','Ingredient',4,'oz'],['Avocado Smashed NEW (1.5oz each)','Ingredient',3,'each'],['Tomato (sliced)','Ingredient',5,'each'],['Pickled Red Onions','Ingredient',4,'oz'],['Paprika Aioli (2025)','Ingredient',5,'oz'],['1oz Bags of Chips (side)','Ingredient',6,'each']],
+    containers:[['16" Catering Tray & Dome Lid','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'pesto_chicken', name:'Pesto Chicken Sandwich', cat:'Handheld',
+    items:[['Liquid Butter','Ingredient',2,'oz'],['Focaccia Squares','Ingredient',4,'each'],['Chicken Breast Fire Braised','Ingredient',4,'each'],['Water (steaming)','Ingredient',1,'oz'],['Baby Spinach','Ingredient',1,'oz'],['Roasted Red Peppers','Ingredient',4,'oz'],['Basil Pesto','Ingredient',5,'oz'],['Provolone Cheese Sliced','Ingredient',4,'slices'],['1oz Bags of Chips (side)','Ingredient',6,'each']],
+    containers:[['16" Catering Tray & Dome Lid','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'blt', name:'The BLT', cat:'Handheld',
+    items:[['Liquid Butter','Ingredient',2,'oz'],['Sourdough Bread (toasted)','Ingredient',8,'slices'],['Paprika Aioli (2025)','Ingredient',5,'oz'],['Bacon (cooked)','Ingredient',12,'slices'],['Chopped Romaine','Ingredient',2,'oz'],['Sliced Tomato','Ingredient',8,'slices'],['1oz Bags of Chips (side)','Ingredient',6,'each']],
+    containers:[['16" Catering Tray & Dome Lid','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'ham_cheese', name:'Ham and Cheese', cat:'Handheld',
+    items:[['Liquid Butter','Ingredient',2,'oz'],['Sourdough Bread (toasted)','Ingredient',8,'slices'],['Spicy Brown Mustard','Ingredient',5,'oz'],['Ham','Ingredient',12,'oz'],['Cheddar Cheese Shredded','Ingredient',6,'oz'],['Provolone Cheese Sliced','Ingredient',4,'slices'],['1oz Bags of Chips (side)','Ingredient',6,'each']],
+    containers:[['16" Catering Tray & Dome Lid','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+
+  // PASTRIES
+  { id:'butter_danish', name:'Butter Danish', cat:'Pastry',
+    items:[['Danish Triangles','Ingredient',12,'each'],['Non-stick Spray','Ingredient',2,'sprays'],['Whipped Yogurt','Ingredient',8,'oz'],['Lemon Glaze Pie Filling','Ingredient',4,'oz'],['Strawberries (quartered)','Ingredient',6,'oz'],['Kiwi 1/2 Moon Slices','Ingredient',2,'each'],['Powdered Sugar Garnish','Ingredient',1,'each']],
+    containers:[['16" Catering Tray & Dome Lid','Container',1,'each'],['12oz Plastic Deli Container w/Lid (yogurt)','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Small Black Spoon (yogurt)','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'chit_chat', name:'Chit Chat (Churro Bites)', cat:'Pastry',
+    items:[['Churro Bites','Ingredient',30,'each'],['Non-stick Spray','Ingredient',4,'sprays'],['Cinnamon Maple Seasoning','Ingredient',1.5,'oz'],['Vanilla Glaze','Ingredient',6,'oz'],['Powdered Sugar Garnish','Ingredient',1,'each'],['Morning Belle Sprinkles','Ingredient',1,'each']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'cinnamon_roll', name:'Cinnamon Roll', cat:'Pastry',
+    items:[['Cinnamon Rolls (NEW)','Ingredient',6,'each'],['Cream Cheese Frosting Maple','Ingredient',10,'oz']],
+    containers:[['Foil 1/2 Pan & Lid','Container',1,'each'],['Parchment / Pan Spray','Container',1,'as needed'],['2oz Solo Cup (maple glaze)','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'waffle_bites', name:'Waffle Bites', cat:'Pastry',
+    items:[['Waffle Bites','Ingredient',24,'each'],['Vanilla Glaze','Ingredient',1.5,'oz'],['Raspberry Jam','Ingredient',1.5,'oz'],['Blueberries','Ingredient',3,'oz'],['Mint Sprig/Leaves Garnish','Ingredient',1,'each'],['Powdered Sugar Garnish','Ingredient',1,'each']],
+    containers:[['10.5x9.5 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+
+  // SIDES
+  { id:'s_bacon', name:'Side — Bacon', cat:'Side',
+    items:[['Bacon Strips','Ingredient',18,'slices']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each']]},
+  { id:'s_biscuits_gravy', name:'Side — Biscuits & Gravy', cat:'Side',
+    items:[['Biscuits','Ingredient',6,'each'],['Peppercorn Gravy','Ingredient',20,'oz']],
+    containers:[['10.5x9.5 Clam Shell','Container',1,'each'],['To-go Soup Cups (gravy x2)','Container',2,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Black Plastic Ladle','Utensil',1,'each'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'s_buttered_toast', name:'Side — Buttered Toast', cat:'Side',
+    items:[['Buttered Toast (customer choice)','Ingredient',8,'slices'],['Whipped Butter','Ingredient',4,'oz']],
+    containers:[['10.5x9.5 Clam Shell','Container',1,'each'],['Takeout Ramekins (butter x2)','Container',2,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Black Plastic Knife (butter)','Utensil',1,'each']]},
+  { id:'s_cheddar_eggs', name:'Side — Cheddar Scramble Eggs', cat:'Side',
+    items:[['Liquid Butter','Ingredient',3,'oz'],['Omelet Mix / Egg Whites','Ingredient',20,'oz'],['Cheddar Cheese Shredded','Ingredient',6,'oz']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Spoon','Utensil',1,'each']]},
+  { id:'s_cherry_tomato', name:'Side — Cherry Tomato Salad', cat:'Side',
+    items:[['Lettuce Mix','Ingredient',6,'oz'],['Cherry Tomatoes (halved)','Ingredient',5,'oz'],['NEW Citrus Vinaigrette','Ingredient',6,'oz']],
+    containers:[['10.5x9.5 Clam Shell','Container',1,'each'],['To-go Soup Cup (dressing)','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Black Plastic Ladle','Utensil',1,'each']]},
+  { id:'s_chicken_sausage', name:'Side — Chicken Sausage Patties', cat:'Side',
+    items:[['Canola Oil','Ingredient',1,'oz'],['Chicken Sausage Patties','Ingredient',12,'each']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each']]},
+  { id:'s_gf_toast', name:'Side — Gluten Free Toast', cat:'Side',
+    items:[['Gluten Free Bread (toasted)','Ingredient',8,'slices'],['Whipped Butter GF','Ingredient',4,'oz']],
+    containers:[['9x9 Clam Shell','Container',1,'each'],['Takeout Ramekins (butter x2)','Container',2,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Black Plastic Knife (butter)','Utensil',1,'each']]},
+  { id:'s_goat_cheese_fondue', name:'Side — Goat Cheese Fondue', cat:'Side',
+    items:[['Goat Cheese Fondu','Ingredient',18,'oz']],
+    containers:[['To-go Soup Cups (x2)','Container',2,'each']],
+    utensils:[['Black Plastic Ladle','Utensil',1,'each']]},
+  { id:'s_tomato_soup', name:'Side — Heirloom Tomato Soup', cat:'Side',
+    items:[['Heirloom Tomato Soup','Ingredient',42,'oz'],['Balsamic Glaze','Ingredient',1,'oz'],['Cherry Tomatoes (halved)','Ingredient',12,'each']],
+    containers:[['32oz Deli Container & Lid (x2)','Container',2,'each'],['6x6 Clam Shell (tomatoes)','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Black Plastic Ladle','Utensil',1,'each'],['White To-go Coffee Cups','Utensil',6,'each']]},
+  { id:'s_sausage', name:'Side — Sausage Patties', cat:'Side',
+    items:[['Sausage Patties (cooked)','Ingredient',12,'each']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each']]},
+  { id:'s_seasonal_fruit', name:'Side — Seasonal Fruit Cup', cat:'Side',
+    items:[['Strawberries (quartered)','Ingredient',12,'oz'],['Blueberries','Ingredient',8,'oz'],['Kiwi 1/4 Moon Slices','Ingredient',2,'each']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Spoon','Utensil',1,'each']]},
+  { id:'s_potatoes', name:'Side — Signature Potatoes', cat:'Side',
+    items:[['Canola Oil','Ingredient',2,'oz'],['Signature Potatoes','Ingredient',24,'oz']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Spoon','Utensil',1,'each']]},
+  { id:'s_sweet_potato_chips', name:'Side — Sweet Potato Chips', cat:'Side',
+    items:[['Sweet Potato Chips','Ingredient',8,'oz']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each']]},
+  { id:'s_turkey_bacon', name:'Side — Turkey Bacon', cat:'Side',
+    items:[['Canola Oil','Ingredient',2,'oz'],['Turkey Bacon Slices','Ingredient',18,'each']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each']]},
+  { id:'s_vegan_egg', name:'Side — Vegan Egg(s)', cat:'Side',
+    items:[['Vegan Egg Patties','Ingredient',1,'each']],
+    containers:[['6x6 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each']]},
+  { id:'s_vegan_sausage', name:'Side — Vegan Sausage', cat:'Side',
+    items:[['Blended Oil','Ingredient',1.5,'oz'],['Vegan Sausage Patties','Ingredient',9,'each']],
+    containers:[['9x9 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+
+  // SUPERFOODS
+  { id:'avocado_toast', name:'Avocado Toast', cat:'Superfood',
+    items:[['Spring Mix Lettuce','Ingredient',1.5,'oz'],['Multigrain Toast','Ingredient',4,'slices'],['Smashed Avocado','Ingredient',4,'oz'],['Avocado (sliced, garnish)','Ingredient',1,'each'],['Cherry Tomatoes (halved)','Ingredient',16,'each'],['Basil Pesto','Ingredient',1.5,'oz'],['Balsamic Glaze','Ingredient',0.5,'oz']],
+    containers:[['16" Catering Tray & Dome Lid','Container',1,'each']],
+    utensils:[['Black Plastic Tongs','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['Black Plastic Plates','Utensil',1,'set']]},
+  { id:'parfait', name:'Parfait', cat:'Superfood',
+    items:[['Whipped Yogurt','Ingredient',30,'oz'],['Almond Granola','Ingredient',5,'oz'],['Strawberries','Ingredient',5,'oz'],['Blueberries','Ingredient',5,'oz'],['Honey','Ingredient',1.25,'oz'],['Mint Sprig/Leaves Garnish','Ingredient',1,'each']],
+    containers:[['10.5x9.5 Clam Shell','Container',1,'each']],
+    utensils:[['Black Plastic Ladle','Utensil',1,'each'],['Silverware Rolls','Utensil',1,'set'],['9oz Clear Plastic Cups','Utensil',5,'each']]},
+];
+
+// ── STATE ─────────────────────────────────────────────────
+const state = {};
+const tortState = {};
+const checked = {};
+const catComments = {};
+let finalComment = '';
+DISHES.forEach(d => { state[d.id] = 0; if (d.tortillas) tortState[d.id] = false; });
+[...new Set(DISHES.map(d => d.cat))].forEach(cat => { catComments[cat] = ''; });
+function slugify(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }
+function setCatComment(cat, val){ catComments[cat] = val; }
+function setFinalComment(val){ finalComment = val; }
+function commentBlockHTML(text, cls){
+  const v = (text || '').trim();
+  return `<div class="${cls}"><b>Notes</b>${v ? esc(v) : '<span style="color:var(--ink-faint);font-style:italic">none</span>'}</div>`;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ── ORDER ENTRY RENDER ────────────────────────────────────
+function buildOrderEntry() {
+  const grid = document.getElementById('order-grid');
+  const cats = [...new Set(DISHES.map(d => d.cat))];
+  grid.innerHTML = '';
+  cats.forEach(cat => {
+    const cc = CAT_COLORS[cat] || { bg: 'linear-gradient(160deg,#3c5c68,#2f4a54)', fg:'#ffffff' };
+    const catDishes = DISHES.filter(d => d.cat === cat);
+    const slug = slugify(cat);
+    const card = document.createElement('div');
+    card.className = 'cat-card glass';
+    let html = `<div class="cat-header" style="background:${cc.bg};color:${cc.fg}"><span class="dot"></span>${cat}</div>`;
+    catDishes.forEach(d => {
+      html += `<div class="dish-row">
+        <span class="dish-name">${d.name}</span>
+        <div class="qty-wrap">
+          <button class="qty-btn" onclick="changeQty('${d.id}',-1)">−</button>
+          <input class="qty-input" type="number" min="0" max="99" value="0" id="qty_${d.id}"
+            oninput="setQty('${d.id}',this.value)">
+          <button class="qty-btn" onclick="changeQty('${d.id}',1)">+</button>
+        </div>
+        ${d.tortillas ? `<button type="button" class="wrap-chip" id="tort_${d.id}" onclick="toggleTort('${d.id}')">
+          <span class="ico">🌯</span>Make it a wrap
+        </button>` : ''}
+      </div>`;
+    });
+    html += `<div class="cat-comment">
+      <label for="cmt_${slug}">Notes for ${esc(cat)}</label>
+      <textarea id="cmt_${slug}" placeholder="Anything the kitchen should know for this category..." oninput="setCatComment('${cat}',this.value)"></textarea>
+    </div>`;
+    card.innerHTML = html;
+    grid.appendChild(card);
+  });
+}
+
+function changeQty(id, delta) {
+  state[id] = Math.max(0, (state[id] || 0) + delta);
+  const input = document.getElementById('qty_' + id);
+  if (input) input.value = state[id];
+  updateCount();
+}
+function setQty(id, val) {
+  state[id] = Math.max(0, parseInt(val) || 0);
+  updateCount();
+}
+function toggleTort(id) {
+  tortState[id] = !tortState[id];
+  const chip = document.getElementById('tort_' + id);
+  if (chip) chip.classList.toggle('on', tortState[id]);
+}
+function clearAll() {
+  DISHES.forEach(d => {
+    state[d.id] = 0;
+    const input = document.getElementById('qty_' + d.id);
+    if (input) input.value = 0;
+    if (d.tortillas) {
+      tortState[d.id] = false;
+      const chip = document.getElementById('tort_' + d.id);
+      if (chip) chip.classList.remove('on');
+    }
+  });
+  Object.keys(catComments).forEach(cat => {
+    catComments[cat] = '';
+    const ta = document.getElementById('cmt_' + slugify(cat));
+    if (ta) ta.value = '';
+  });
+  finalComment = '';
+  const fc = document.getElementById('final-comment-input');
+  if (fc) fc.value = '';
+  updateCount();
+}
+function updateCount() {
+  const n = DISHES.filter(d => state[d.id] > 0).length;
+  document.getElementById('selected-count').textContent = n === 0 ? '0 items selected' : `${n} item${n>1?'s':''} selected`;
+}
+
+// ── BUILD SHEET RENDER ────────────────────────────────────
+function fmtNum(v) { return v % 1 === 0 ? v : parseFloat(v.toFixed(2)); }
+
+function renderBuild() {
+  const container = document.getElementById('build-content');
+  const selected = DISHES.filter(d => state[d.id] > 0);
+  if (selected.length === 0) {
+    container.innerHTML = `<div class="empty-build glass">
+      <div class="icon">📋</div>
+      <p>No items selected</p>
+      <small>Go to Order Entry and enter quantities to see your build sheet.</small>
+    </div>`;
+    return;
+  }
+
+  const utensils = {};
+  const containers = {};
+  let html = '';
+  const cats = [...new Set(selected.map(d => d.cat))];
+
+  cats.forEach(cat => {
+    const cc = CAT_COLORS[cat] || { bg: 'linear-gradient(160deg,#3c5c68,#2f4a54)', fg:'#ffffff' };
+    html += `<div class="build-cat-group glass">
+      <div class="build-cat-title" style="background:${cc.bg};color:${cc.fg}"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.85)"></span>${cat}</div>`;
+
+    selected.filter(d => d.cat === cat).forEach(d => {
+      const qty = state[d.id];
+      const hasTort = d.tortillas && tortState[d.id];
+      const allRows = [
+        ...d.items,
+        ...(d.containers || []),
+        ...(d.utensils || []),
+        ...(d.optional || []),
+        ...(hasTort ? WRAP_ITEMS.map(t => [t.name, t.cat, t.base, t.unit]) : [])
+      ];
+
+      html += `<div class="build-section">
+        <div class="build-dish-header">
+          <span>${d.name}${hasTort ? ' <span class="badge badge-optional">wrap</span>' : ''}</span>
+          <span class="qty-badge">×${qty}</span>
+        </div>
+        <table class="build-table">
+          <thead><tr>
+            <th style="width:42%">Item</th>
+            <th>Type</th>
+            <th class="r">Per Order</th>
+            <th>Unit</th>
+            <th class="r">Total Needed</th>
+          </tr></thead>
+          <tbody>`;
+
+      allRows.forEach(([name, rcat, base, unit]) => {
+        const total = fmtNum(base * qty);
+        const badgeClass = 'badge-' + rcat.toLowerCase();
+        html += `<tr>
+          <td>${name}</td>
+          <td><span class="badge ${badgeClass}">${rcat}</span></td>
+          <td class="r">${fmtNum(base)}</td>
+          <td>${unit}</td>
+          <td class="total">${total}</td>
+        </tr>`;
+        if (rcat === 'Utensil')   utensils[name]   = (utensils[name]   || 0) + base * qty;
+        if (rcat === 'Container') containers[name] = (containers[name] || 0) + base * qty;
+      });
+
+      html += '</tbody></table></div>';
+    });
+
+    html += commentBlockHTML(catComments[cat], 'build-cat-comment');
+    html += '</div>';
+  });
+
+  // Summary
+  html += '<div class="summary-section glass"><div class="summary-header">Utensil &amp; Container Totals — All Ordered Dishes</div>';
+  html += '<div class="summary-sub-header summary-utensil-hdr">Utensils</div>';
+  Object.entries(utensils).forEach(([name, total]) => {
+    html += `<div class="summary-row">
+      <span class="summary-name">${name}</span>
+      <span class="badge badge-utensil" style="margin-right:8px">Utensil</span>
+      <span class="summary-total">${fmtNum(total)}</span></div>`;
+  });
+  html += '<div class="summary-sub-header summary-container-hdr">Containers</div>';
+  Object.entries(containers).forEach(([name, total]) => {
+    html += `<div class="summary-row">
+      <span class="summary-name">${name}</span>
+      <span class="badge badge-container" style="margin-right:8px">Container</span>
+      <span class="summary-total">${fmtNum(total)}</span></div>`;
+  });
+  html += '</div>';
+
+  html += `<div class="final-comment-print glass"><div class="eyebrow">Order notes</div>
+    <p class="${finalComment.trim() ? '' : 'empty'}">${finalComment.trim() ? esc(finalComment) : 'none'}</p></div>`;
+
+  container.innerHTML = html;
+}
+
+// ── CHECKLIST RENDER ──────────────────────────────────────
+function renderChecklist() {
+  const selected = DISHES.filter(d => state[d.id] > 0);
+  const progressEl = document.getElementById('checklist-progress-bar');
+  const contentEl  = document.getElementById('checklist-content');
+
+  if (selected.length === 0) {
+    progressEl.innerHTML = '';
+    contentEl.innerHTML = `<div class="empty-build glass">
+      <div class="icon">✅</div>
+      <p>No items selected</p>
+      <small>Go to Order Entry and enter quantities first.</small>
+    </div>`;
+    return;
+  }
+
+  updateProgress(selected);
+
+  const cats = [...new Set(selected.map(d => d.cat))];
+  let html = '';
+
+  cats.forEach(cat => {
+    const cc = CAT_COLORS[cat] || { bg: 'linear-gradient(160deg,#3c5c68,#2f4a54)', fg:'#ffffff' };
+    const catDishes = selected.filter(d => d.cat === cat);
+    html += `<div class="checklist-dish glass">
+      <div class="checklist-dish-header" style="background:${cc.bg};color:${cc.fg}">
+        <span>${cat}</span>
+      </div>
+      <div class="checklist-items">`;
+
+    catDishes.forEach(d => {
+      const key = d.id;
+      const isChecked = checked[key] || false;
+      const hasTort = d.tortillas && tortState[d.id];
+      html += `<div class="check-row${isChecked ? ' checked' : ''}" onclick="toggleCheck('${key}')" data-key="${key}">
+        <div class="check-box"><span class="check-box-tick">✓</span></div>
+        <span class="check-item-name">${d.name}</span>
+        <span class="check-qty">×${state[d.id]}</span>
+        ${hasTort ? '<span class="tort-badge">+ wrap</span>' : ''}
+      </div>`;
+    });
+
+    html += commentBlockHTML(catComments[cat], 'checklist-cat-comment');
+    html += '</div></div>';
+  });
+
+  // Plates & silverware row
+  const guestCount = parseInt(document.getElementById('order-guests').value) || 0;
+  const platesOn   = document.getElementById('plates-check').checked;
+  if (platesOn && guestCount > 0) {
+    const platesQty = guestCount + 5;
+    const plateKey  = '__plates__';
+    const isChecked = checked[plateKey] || false;
+    html += `<div class="checklist-dish glass">
+      <div class="checklist-dish-header" style="background:linear-gradient(160deg,#4d4d4d,#363636);color:#fff">
+        <span>Plates &amp; Silverware</span>
+      </div>
+      <div class="checklist-items">
+        <div class="check-row${isChecked ? ' checked' : ''}" onclick="toggleCheck('${plateKey}')" data-key="${plateKey}">
+          <div class="check-box"><span class="check-box-tick">✓</span></div>
+          <span class="check-item-name">Plates &amp; Silverware Sets</span>
+          <span class="check-qty">${platesQty}</span>
+          <span style="font-size:11px;color:var(--ink-faint);margin-left:4px">(${guestCount} guests + 5)</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  html += `<div class="final-comment-print glass"><div class="eyebrow">Order notes</div>
+    <p class="${finalComment.trim() ? '' : 'empty'}">${finalComment.trim() ? esc(finalComment) : 'none'}</p></div>`;
+
+  contentEl.innerHTML = html;
+}
+
+function toggleCheck(key) {
+  checked[key] = !checked[key];
+  const rows = document.querySelectorAll('[data-key="' + key + '"]');
+  rows.forEach(row => row.classList.toggle('checked', checked[key]));
+  const selected = DISHES.filter(d => state[d.id] > 0);
+  updateProgress(selected);
+}
+
+function updateProgress(selected) {
+  const platesOn = document.getElementById('plates-check') && document.getElementById('plates-check').checked;
+  const platesExtra = platesOn && (parseInt(document.getElementById('order-guests').value)||0) > 0 ? 1 : 0;
+  const total = selected.length + platesExtra;
+  const done  = selected.filter(d => checked[d.id]).length + (platesExtra && checked['__plates__'] ? 1 : 0);
+  const pct   = total === 0 ? 0 : Math.round(done / total * 100);
+  document.getElementById('checklist-progress-bar').innerHTML = `
+    <div class="checklist-progress glass">
+      <div class="progress-stat"><div class="num stat-green">${done}</div><div class="lbl">Done</div></div>
+      <div class="progress-stat"><div class="num stat-coral">${total - done}</div><div class="lbl">Remaining</div></div>
+      <div class="progress-stat"><div class="num stat-teal">${total}</div><div class="lbl">Total</div></div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+        <div class="progress-pct">${pct}% complete</div>
+      </div>
+    </div>`;
+}
+
+function uncheckAll() {
+  Object.keys(checked).forEach(k => checked[k] = false);
+  document.querySelectorAll('.check-row').forEach(r => {
+    r.classList.remove('checked');
+    r.style.background = '';
+  });
+  const selected = DISHES.filter(d => state[d.id] > 0);
+  updateProgress(selected);
+}
+
+// ── TAB SWITCHING ─────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+  document.getElementById(`panel-${tab}`).classList.add('active');
+  if (tab === 'build') renderBuild();
+  if (tab === 'checklist') renderChecklist();
+}
+
+// ── PRINT ─────────────────────────────────────────────────
+function printBuild() {
+  renderBuild();
+  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+  document.getElementById('panel-build').style.display = 'block';
+  window.print();
+  document.querySelectorAll('.panel').forEach(p => p.style.display = '');
+  switchTab('build');
+}
+function printChecklist() {
+  renderChecklist();
+  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+  document.getElementById('panel-checklist').style.display = 'block';
+  window.print();
+  document.querySelectorAll('.panel').forEach(p => p.style.display = '');
+  switchTab('checklist');
+}
+
+// ── ORDER INFO SYNC ───────────────────────────────────────
+function fmtTime(t) {
+  if (!t) return '';
+  const [h, m] = t.split(':');
+  const hr = parseInt(h);
+  const ampm = hr >= 12 ? 'PM' : 'AM';
+  const hr12 = hr % 12 || 12;
+  return hr12 + ':' + m + ' ' + ampm;
+}
+function fmtDate(d) {
+  if (!d) return '';
+  const [y, mo, day] = d.split('-');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[parseInt(mo)-1] + ' ' + parseInt(day) + ', ' + y;
+}
+function updatePrintHeaders() {
+  const nameVal   = document.getElementById('order-name').value;
+  const dateVal   = fmtDate(document.getElementById('order-date').value);
+  const timeVal   = fmtTime(document.getElementById('order-time').value);
+  const guestVal  = parseInt(document.getElementById('order-guests').value) || 0;
+  const plates    = document.getElementById('plates-check').checked;
+
+  function setField(el, val) {
+    if (!el) return;
+    if (val) {
+      el.textContent = val;
+      el.classList.remove('empty');
+    } else {
+      el.textContent = '—';
+      el.classList.add('empty');
+    }
+  }
+
+  ['build','checklist'].forEach(id => {
+    setField(document.getElementById('poh-' + id + '-name'), nameVal);
+    setField(document.getElementById('poh-' + id + '-date'), dateVal);
+    setField(document.getElementById('poh-' + id + '-time'), timeVal);
+    const gEl = document.getElementById('poh-' + id + '-guests');
+    if (guestVal > 0) {
+      setField(gEl, guestVal + (plates ? ' (+ plates & silverware)' : ''));
+    } else {
+      setField(gEl, '');
+    }
+  });
+
+  // Re-render checklist if visible so plates row updates live
+  if (document.getElementById('panel-checklist').classList.contains('active')) {
+    renderChecklist();
+  }
+}
+
+// ── INIT ─────────────────────────────────────────────────
+buildOrderEntry();
+
+/* specular highlight that tracks the pointer across any glass surface, including ones added later */
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest('.glass');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+  el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+});
+</script>
+</body>
+</html>

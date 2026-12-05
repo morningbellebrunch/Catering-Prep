@@ -486,7 +486,13 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
   .glass::after,.glass::before{display:none!important}
   .panel{display:none!important;padding:0}
   body.print-build #panel-build, body.print-build #panel-checklist, body.print-checklist #panel-checklist{display:block!important}
-  body.print-build #panel-checklist{break-before:page}
+  /* page breaks are ignored inside flex layouts and clipped boxes in Safari and Chrome, so print as plain blocks */
+  html,body,.app{display:block!important;height:auto!important;overflow:visible!important}
+  .glass{overflow:visible!important}
+  body.print-build #panel-checklist{break-before:page;page-break-before:always}
+  .build-cat-title,.build-dish-header,.checklist-dish-header,.build-instr,.build-table thead{page-break-after:avoid}
+  .build-section,.instr-card,.checklist-dish,.print-order-header,.summary-section,.build-table tr{page-break-inside:avoid}
+  .build-cat-group{page-break-inside:auto}
   #checklist-progress-bar{display:none!important}
   .build-cat-group{break-inside:auto}
   .build-cat-title,.build-dish-header,.checklist-dish-header,.build-instr,.build-table thead{break-after:avoid}

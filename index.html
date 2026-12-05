@@ -484,9 +484,14 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
   .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
     background:#fff!important;box-shadow:none!important;border:1px solid var(--hairline)!important}
   .glass::after,.glass::before{display:none!important}
-  .panel{display:block!important;padding:0}
-  #panel-order{display:none!important}
-  .checklist-progress,.build-cat-group,.checklist-dish,.build-section,.instr-card{break-inside:avoid}
+  .panel{display:none!important;padding:0}
+  body.print-build #panel-build, body.print-build #panel-checklist, body.print-checklist #panel-checklist{display:block!important}
+  body.print-build #panel-checklist{break-before:page}
+  #checklist-progress-bar{display:none!important}
+  .build-cat-group{break-inside:auto}
+  .build-cat-title,.build-dish-header,.checklist-dish-header,.build-instr,.build-table thead{break-after:avoid}
+  .build-section,.instr-card,.checklist-dish,.print-order-header,.summary-section,.build-table tr{break-inside:avoid}
+  .build-cat-group,.checklist-dish,.summary-section,.instr-card{margin-bottom:12px!important}
   .instr-card{border:2px solid #fbaf41!important}
   .instr-card.alert{border-color:#fc826d!important}
   .instr-card.none{border:1px solid var(--hairline)!important}
@@ -1366,22 +1371,18 @@ function switchTab(tab) {
 }
 
 // ── PRINT ─────────────────────────────────────────────────
-function printBuild() {
-  renderBuild();
-  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
-  document.getElementById('panel-build').style.display = 'block';
+/* Build Sheet export carries the Bag Checklist on its own page; the checklist export is the checklist alone */
+function printPanels(cls, tab){
+  renderBuild(); renderChecklist();
+  document.body.classList.add(cls);
+  const done = () => { document.body.classList.remove(cls); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
   window.print();
-  document.querySelectorAll('.panel').forEach(p => p.style.display = '');
-  switchTab('build');
+  setTimeout(done, 1000);
+  switchTab(tab);
 }
-function printChecklist() {
-  renderChecklist();
-  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
-  document.getElementById('panel-checklist').style.display = 'block';
-  window.print();
-  document.querySelectorAll('.panel').forEach(p => p.style.display = '');
-  switchTab('checklist');
-}
+function printBuild(){ printPanels('print-build', 'build'); }
+function printChecklist(){ printPanels('print-checklist', 'checklist'); }
 
 // ── ORDER INFO SYNC ───────────────────────────────────────
 function fmtTime(t) {

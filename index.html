@@ -217,7 +217,7 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
 .badge-utensil{background:rgba(251,175,65,.26);color:#8a5108}
 .badge-optional{background:rgba(77,77,77,.14);color:#4d4d4d}
 
-.build-cat-comment,.checklist-cat-comment{padding:10px 16px;font-size:12px;color:var(--ink-soft);
+.build-cat-comment,.checklist-cat-comment{padding:10px 16px;font-size:12px;color:var(--ink-soft);white-space:pre-line;
   border-top:1px solid var(--hairline);border-radius:0 0 var(--r-md) var(--r-md)}
 .build-cat-comment b,.checklist-cat-comment b{color:var(--ink);font-weight:700;margin-right:4px}
 
@@ -287,6 +287,118 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
 .print-order-header .poh-meta-item .poh-value{font-size:13px;font-weight:600;color:var(--ink);min-width:60px}
 .print-order-header .poh-meta-item .poh-value.empty{color:var(--ink-faint);font-weight:400;font-style:italic}
 
+/* ── Order mode switch, Upload vs Enter Manually ────── */
+.mode-switch{display:inline-flex;gap:4px;padding:5px;border-radius:999px;margin-bottom:18px}
+.mode-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border:none;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--ink-soft);background:transparent;
+  transition:color .2s,background .2s,transform .16s var(--ease-liquid),box-shadow .2s}
+.mode-btn svg{width:16px;height:16px;flex:0 0 16px}
+.mode-btn:hover:not(.active){color:var(--ink);background:rgba(255,255,255,.45)}
+.mode-btn.active{color:#fff;background:linear-gradient(160deg,var(--mb-teal),#2f4a54);box-shadow:0 8px 18px -10px rgba(60,92,104,.7)}
+.mode-btn:active{transform:scale(.96)}
+#panel-order.upload-pick .order-info-bar{display:none}
+
+/* ── Upload drop zone ────────────────────────────────── */
+.upload-zone{max-width:920px;padding:14px;cursor:pointer;outline:none;transition:transform .2s var(--ease-liquid)}
+.upload-zone:focus-visible{box-shadow:var(--glass-edge),0 0 0 2px var(--mb-amber)}
+.uz-inner{border:2px dashed rgba(60,92,104,.24);border-radius:var(--r-sm);padding:38px 20px 30px;text-align:center;
+  transition:border-color .2s,background .2s}
+.upload-zone:hover .uz-inner{border-color:rgba(60,92,104,.42)}
+.upload-zone.drag{transform:scale(1.01)}
+.upload-zone.drag .uz-inner{border-color:var(--mb-green);background:rgba(153,201,97,.16)}
+.uz-icon{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--mb-green),#7fb43f);color:#fff;box-shadow:0 12px 24px -12px rgba(127,180,63,.8)}
+.uz-icon svg{width:28px;height:28px}
+.uz-title{font-family:var(--brand);font-size:23px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.uz-sub{font-size:13px;color:var(--ink-soft);margin:6px auto 18px;max-width:440px;line-height:1.5}
+.uz-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.uz-hint{font-size:11.5px;color:var(--ink-faint);margin-top:14px}
+.uz-hint kbd{font:inherit;font-weight:700;color:var(--ink-soft);background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--hairline);
+  padding:1px 6px;border-radius:5px}
+.uz-privacy{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-faint);margin-top:10px}
+.uz-privacy svg{width:12px;height:12px}
+.link-btn{background:none;border:none;padding:0;font:inherit;font-weight:700;color:var(--mb-teal);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.paste-box{max-width:920px;margin-top:14px;padding:16px 18px}
+.paste-box label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.paste-box textarea{width:100%;min-height:130px;resize:vertical;border:none;border-radius:var(--r-xs);padding:10px 12px;
+  font:inherit;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--hairline)}
+.paste-box textarea:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--mb-teal)}
+.paste-box .btn{margin-top:10px}
+.upload-error{max-width:920px;margin-top:14px;padding:12px 16px;font-size:12.5px;font-weight:600;color:#8c3322;
+  background:rgba(252,130,109,.16);border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px rgba(252,130,109,.4)}
+
+/* ── Reading progress ───────────────────────────────── */
+.reading-card{max-width:920px;padding:30px 26px;text-align:center}
+.reading-title{font-family:var(--brand);font-size:21px;font-weight:700;color:var(--ink)}
+.reading-status{font-size:12.5px;color:var(--ink-soft);margin:6px 0 18px;min-height:18px}
+.reading-card .progress-bar-track{max-width:460px;margin:0 auto}
+.reading-dots{display:flex;gap:7px;justify-content:center;margin-bottom:14px}
+.reading-dots span{width:9px;height:9px;border-radius:50%;background:var(--mb-green);animation:rdot 1.1s var(--ease-out) infinite}
+.reading-dots span:nth-child(2){background:var(--mb-amber);animation-delay:.15s}
+.reading-dots span:nth-child(3){background:var(--mb-coral);animation-delay:.3s}
+@keyframes rdot{0%,100%{transform:translateY(0);opacity:.55}40%{transform:translateY(-7px);opacity:1}}
+
+/* ── Review what the reader found ───────────────────── */
+.review-card{max-width:920px}
+.review-head{padding:20px 22px 16px}
+.review-title{font-family:var(--brand);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.review-sub{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.5}
+.review-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px}
+.pill-green{background:rgba(153,201,97,.26);color:#3B6D11}
+.pill-amber{background:rgba(251,175,65,.28);color:#8a5108}
+.pill-grey{background:rgba(77,77,77,.12);color:#4d4d4d}
+.review-section{padding:9px 22px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);
+  border-top:1px solid var(--hairline);background:rgba(255,255,255,.32);display:flex;align-items:center;gap:8px}
+.rv-row{display:flex;align-items:center;gap:12px;padding:11px 22px;border-top:1px solid var(--hairline);flex-wrap:wrap}
+.rv-row.flag{background:rgba(251,175,65,.11)}
+.rv-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:var(--mb-green);align-self:flex-start;margin-top:13px}
+.rv-dot.amber{background:var(--mb-amber)}
+.rv-dot.grey{background:rgba(77,77,77,.32)}
+.rv-main{flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px}
+.rv-select{height:36px;max-width:340px;width:100%;padding:0 34px 0 12px;border:none;border-radius:var(--r-xs);cursor:pointer;
+  font:inherit;font-size:13px;font-weight:700;color:var(--ink);background-color:rgba(255,255,255,.62);
+  box-shadow:inset 0 0 0 1px var(--hairline);-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%233c5c68' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center}
+.rv-select:focus{outline:none;background-color:#fff;box-shadow:inset 0 0 0 1.5px var(--mb-teal)}
+.rv-src{font-size:11px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:460px}
+.rv-src.strong{font-size:12.5px;color:var(--ink);font-weight:600;white-space:normal}
+.rv-note{font-size:11.5px;color:var(--mb-teal);font-weight:600;line-height:1.4}
+.rv-flag{font-size:11px;font-weight:700;color:#8a5108}
+.rv-ctrls{display:flex;align-items:center;gap:10px;margin-left:auto}
+.rv-x{width:30px;height:30px;border-radius:999px;border:none;cursor:pointer;font-size:16px;line-height:1;color:var(--ink-soft);
+  background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px var(--hairline);transition:background .15s,color .15s,transform .14s var(--ease-liquid)}
+.rv-x:hover{background:rgba(252,130,109,.22);color:#8c3322;transform:scale(1.06)}
+.rv-add{padding:12px 22px;border-top:1px solid var(--hairline)}
+.rv-empty{padding:22px;border-top:1px solid var(--hairline);font-size:13px;color:var(--ink-soft);line-height:1.6}
+.found-grid{display:flex;flex-wrap:wrap;gap:8px;padding:12px 22px 14px;border-top:1px solid var(--hairline)}
+.found-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);padding:5px 12px;border-radius:999px;
+  background:rgba(153,201,97,.18);box-shadow:inset 0 0 0 1px rgba(153,201,97,.45)}
+.found-chip b{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3B6D11}
+.found-none{font-size:12px;color:var(--ink-soft)}
+.review-notes{padding:12px 22px 16px;border-top:1px solid var(--hairline)}
+.review-notes label{display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px}
+.review-notes textarea{width:100%;min-height:52px;resize:vertical;border:none;border-radius:var(--r-xs);padding:8px 10px;
+  font:inherit;font-size:12px;color:var(--ink);background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px var(--hairline)}
+.review-notes textarea:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--mb-teal)}
+.rv-raw{padding:10px 22px 14px;border-top:1px solid var(--hairline)}
+.rv-raw summary{cursor:pointer;font-size:11.5px;font-weight:700;color:var(--ink-soft)}
+.rv-raw pre{margin:10px 0 0;max-height:240px;overflow:auto;white-space:pre-wrap;font-size:11px;line-height:1.5;color:var(--ink-soft);
+  background:rgba(255,255,255,.45);border-radius:var(--r-xs);padding:10px 12px}
+.review-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;max-width:920px}
+
+/* fields the reader filled in, until someone edits them */
+.order-info-input.from-upload,.plates-toggle.from-upload{background:rgba(153,201,97,.18);box-shadow:inset 0 0 0 1.5px var(--mb-green)}
+
+/* ── Loaded banner and filled rows in Enter Manually ── */
+.loaded-banner{max-width:1180px;margin-bottom:16px;padding:13px 16px 13px 18px;display:flex;align-items:center;gap:12px}
+.loaded-banner .lb-dot{width:9px;height:9px;border-radius:50%;background:var(--mb-green);flex:0 0 9px}
+.loaded-banner .lb-text{flex:1;font-size:12.5px;color:var(--ink);line-height:1.5}
+.loaded-banner .lb-text b{font-weight:700}
+.dish-row.has-qty{background:rgba(153,201,97,.14)}
+.dish-row.has-qty .dish-name{font-weight:700}
+
 /* ── Responsive ───────────────────────────────────────── */
 @media(max-width:640px){
   .top-bar{padding:14px 16px}
@@ -294,13 +406,23 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
   .panel{padding:16px 16px 48px}
   .order-grid{grid-template-columns:1fr}
   .order-info-bar{padding:14px}
+  .mode-switch{display:flex}
+  .mode-btn{flex:1;padding:10px 12px}
+  .uz-inner{padding:28px 14px 22px}
+  .uz-hint.desktop{display:none}
+  .review-head{padding:18px 16px 14px}
+  .rv-row{padding:11px 16px}
+  .review-section,.found-grid,.review-notes,.rv-raw,.rv-add{padding-left:16px;padding-right:16px}
+  .rv-main{min-width:100%}
+  .rv-ctrls{margin-left:21px}
 }
 
 /* ── Print ────────────────────────────────────────────── */
 @media print{
   #sky,.blob,#grain{display:none!important}
   body{background:#fff;font-size:11px}
-  .tabs,.top-bar,.order-actions,.checklist-actions,.btn,.qty-btn,.qty-wrap,.cat-comment,.final-comment,.order-info-bar{display:none!important}
+  .tabs,.top-bar,.order-actions,.checklist-actions,.btn,.qty-btn,.qty-wrap,.cat-comment,.final-comment,.order-info-bar,
+  .mode-switch,#upload-view,.loaded-banner{display:none!important}
   .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
     background:#fff!important;box-shadow:none!important;border:1px solid var(--hairline)!important}
   .glass::after,.glass::before{display:none!important}
@@ -329,7 +451,18 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
   </div>
 
   <!-- ══ TAB 1: ORDER ENTRY ══════════════════════════════ -->
-  <div id="panel-order" class="panel active">
+  <div id="panel-order" class="panel active upload-pick">
+    <div class="mode-switch glass" role="tablist" aria-label="How to enter this order">
+      <button class="mode-btn active" id="mode-upload-btn" role="tab" aria-selected="true" onclick="setMode('upload')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+        Upload Order
+      </button>
+      <button class="mode-btn" id="mode-manual-btn" role="tab" aria-selected="false" onclick="setMode('manual')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+        Enter Manually
+      </button>
+    </div>
+
     <div class="order-info-bar glass">
       <div class="order-info-field">
         <label for="order-name">Catering Name</label>
@@ -359,16 +492,72 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
         </label>
       </div>
     </div>
-    <div class="order-actions">
-      <button class="btn btn-primary" onclick="switchTab('build')">View Build Sheet →</button>
-      <button class="btn btn-ghost" onclick="clearAll()">Clear All</button>
-      <span class="selected-count" id="selected-count">0 items selected</span>
-    </div>
-    <div class="order-grid" id="order-grid"></div>
 
-    <div class="final-comment glass">
-      <label for="final-comment-input">Notes for the whole order</label>
-      <textarea id="final-comment-input" placeholder="Anything the kitchen or bagger should know before this order goes out..." oninput="setFinalComment(this.value)"></textarea>
+    <!-- ── Upload Order ── -->
+    <div id="upload-view">
+      <div id="stage-pick">
+        <div class="upload-zone glass glass-lg" id="drop-zone" role="button" tabindex="0" aria-label="Upload a screenshot or PDF of the order"
+             onclick="openFilePicker()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFilePicker()}">
+          <div class="uz-inner">
+            <div class="uz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="M9.5 14.5L12 12l2.5 2.5"/></svg></div>
+            <div class="uz-title">Upload the catering order</div>
+            <div class="uz-sub">Drop a screenshot or PDF here, or tap to choose one. Long order? Add every page at once and we'll read them together.</div>
+            <div class="uz-actions">
+              <button type="button" class="btn btn-primary" onclick="event.stopPropagation();openFilePicker()">Choose Screenshot or PDF</button>
+              <button type="button" class="btn btn-ghost" onclick="event.stopPropagation();togglePasteBox(true)">Paste Order Text</button>
+            </div>
+            <div class="uz-hint desktop">Copied a screenshot? Press <kbd>Ctrl</kbd> + <kbd>V</kbd> (or <kbd>⌘</kbd> + <kbd>V</kbd>) anywhere on this page.</div>
+            <div class="uz-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Read right here on this device. The order is never sent anywhere.</div>
+          </div>
+        </div>
+        <input type="file" id="file-input" accept="image/*,application/pdf,.pdf" multiple hidden onchange="handleFiles(this.files)">
+
+        <div class="paste-box glass" id="paste-box" hidden>
+          <label for="paste-text">Paste the order text from the email or Toast</label>
+          <textarea id="paste-text" placeholder="2  Belle Salad  $119.40&#10;1  Sunrise Classic&#10;   Bacon&#10;..."></textarea>
+          <button type="button" class="btn btn-primary" onclick="readPastedText()">Read This Order</button>
+          <button type="button" class="btn btn-ghost" onclick="togglePasteBox(false)">Cancel</button>
+        </div>
+        <div class="upload-error" id="upload-error" hidden></div>
+      </div>
+
+      <div id="stage-reading" hidden>
+        <div class="reading-card glass glass-lg">
+          <div class="reading-dots"><span></span><span></span><span></span></div>
+          <div class="reading-title" id="reading-title">Reading the order</div>
+          <div class="reading-status" id="reading-status">Getting started</div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="reading-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div id="stage-review" hidden>
+        <div class="review-card glass" id="review-card"></div>
+        <div class="review-actions">
+          <button class="btn btn-primary" onclick="applyReview(true)">Load Order and View Build Sheet →</button>
+          <button class="btn btn-ghost" onclick="applyReview(false)">Load and Edit Manually</button>
+          <button class="btn btn-ghost" onclick="resetUpload()">Start Over</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Enter Manually ── -->
+    <div id="manual-view" hidden>
+      <div class="loaded-banner glass" id="loaded-banner" hidden>
+        <span class="lb-dot"></span>
+        <span class="lb-text" id="loaded-banner-text"></span>
+        <button class="rv-x" onclick="document.getElementById('loaded-banner').hidden=true" aria-label="Dismiss">×</button>
+      </div>
+      <div class="order-actions">
+        <button class="btn btn-primary" onclick="switchTab('build')">View Build Sheet →</button>
+        <button class="btn btn-ghost" onclick="clearAll()">Clear All</button>
+        <span class="selected-count" id="selected-count">0 items selected</span>
+      </div>
+      <div class="order-grid" id="order-grid"></div>
+
+      <div class="final-comment glass">
+        <label for="final-comment-input">Notes for the whole order</label>
+        <textarea id="final-comment-input" placeholder="Anything the kitchen or bagger should know before this order goes out..." oninput="setFinalComment(this.value)"></textarea>
+      </div>
     </div>
   </div>
 
@@ -689,7 +878,7 @@ function buildOrderEntry() {
     card.className = 'cat-card glass';
     let html = `<div class="cat-header" style="background:${cc.bg};color:${cc.fg}"><span class="dot"></span>${cat}</div>`;
     catDishes.forEach(d => {
-      html += `<div class="dish-row">
+      html += `<div class="dish-row" id="row_${d.id}">
         <span class="dish-name">${d.name}</span>
         <div class="qty-wrap">
           <button class="qty-btn" onclick="changeQty('${d.id}',-1)">−</button>
@@ -748,6 +937,10 @@ function clearAll() {
   updateCount();
 }
 function updateCount() {
+  DISHES.forEach(d => {
+    const row = document.getElementById('row_' + d.id);
+    if (row) row.classList.toggle('has-qty', state[d.id] > 0);
+  });
   const n = DISHES.filter(d => state[d.id] > 0).length;
   document.getElementById('selected-count').textContent = n === 0 ? '0 items selected' : `${n} item${n>1?'s':''} selected`;
 }
@@ -1036,6 +1229,891 @@ function updatePrintHeaders() {
     renderChecklist();
   }
 }
+
+// ══ UPLOAD ORDER ══════════════════════════════════════════
+/* Reader libraries load only when someone uploads. Versions are pinned so the reader never changes under the team. */
+const LIB = {
+  pdf:        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  pdfWorker:  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  tess:       'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+  tessWorker: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+  tessCore:   'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+  tessLang:   'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
+};
+
+const DISH_BY_ID = Object.fromEntries(DISHES.map(d => [d.id, d]));
+function shortName(d){ return d.name.replace(/^(Gardener's|Side)\s+—\s+/, ''); }
+
+/* How each dish shows up on catering orders (Toast, email, the trifold).
+   strong: counts on its own.  weak: generic words that only count as an item when the line has its own quantity or price.
+   price: trifold price, used to back out a quantity when only a line total is shown.
+   {a, note}: alias that also tells the kitchen which version (juice flavor, decaf). */
+const ORDER_NAMES = {
+  drip_coffee:         { strong:['drip coffee','schuil drip coffee','schuil coffee','regular or decaf','box of coffee','coffee box','joe to go','coffee carafe',{a:'decaf coffee',note:'Decaf'},{a:'regular coffee',note:'Regular'}], weak:['coffee'], price:22 },
+  iced_tea:            { strong:['iced tea','ice tea','sweet tea','unsweetened tea'], weak:['tea'], price:15 },
+  natalies_juice:      { strong:[{a:'blood orange juice',note:'Blood Orange'},{a:'blood orange',note:'Blood Orange'},{a:'carrot ginger',note:'Carrot Ginger Turmeric Apple'},{a:'turmeric apple',note:'Carrot Ginger Turmeric Apple'},{a:'pineapple cucumber',note:'Pineapple Cucumber Celery Kale and Zinc'},{a:'cucumber celery',note:'Pineapple Cucumber Celery Kale and Zinc'},{a:'kale and zinc',note:'Pineapple Cucumber Celery Kale and Zinc'},'natalies juice','bottled juice','juice bottle'], weak:[], price:8.4 },
+  orange_juice:        { strong:['orange juice','natalies orange juice'], weak:[], price:25 },
+  belle_salad:         { strong:['belle salad','belle garden salad'], weak:[], price:59.7 },
+  berry_bliss:         { strong:['berry bliss','spinach salad','bliss salad'], weak:[], price:65.9 },
+  caesar_salad:        { strong:['caesar salad','caesar','ceasar salad','ceaser salad'], weak:[], price:42.9 },
+  burnt_ends:          { strong:['burnt ends','burnt pork ends','burnt end','pork ends','burnt pork'], weak:[], price:65.7 },
+  chicken_ranch:       { strong:['chicken ranch','chicken bacon ranch'], weak:[], price:59.9 },
+  chorizo:             { strong:['chorizo'], weak:[], price:57.2 },
+  farmhand:            { strong:['farmhand','farm hand'], weak:[], price:60.9 },
+  garden_grain:        { strong:['garden grain'], weak:[], price:52.7 },
+  meat_lovers:         { strong:['meat lovers','meat lover','meatlovers'], weak:[], price:60.9 },
+  sunrise_classic:     { strong:['sunrise classic','sunrise'], weak:[], price:51.2 },
+  truffled_mushroom:   { strong:['truffled mushroom','truffle mushroom','truffled mushrooms','truffle mushrooms'], weak:['truffle'], price:64.7 },
+  buttermilk_pancakes: { strong:['buttermilk pancakes','pancakes','mini pancakes'], weak:[], price:32.7 },
+  crfr_toast:          { strong:['cinnamon roll french toast','cinnamon french toast','cinnamon roll ft'], weak:[], price:55.9 },
+  french_toast:        { strong:['french toast','brioche french toast'], weak:[], price:49.9 },
+  goat_cheese_wrap:    { strong:['goat cheese mushroom wrap','goat cheese wrap','mushroom wrap','goat cheese mushroom'], weak:[], price:57.9 },
+  mb_wrap:             { strong:['morning belle wrap','mb wrap','belle wrap'], weak:[], price:58.2 },
+  pesto_chicken:       { strong:['pesto chicken sandwich','pesto chicken','chicken pesto'], weak:[], price:63.6 },
+  blt:                 { strong:['hardwood smoked blt','smoked blt','the blt','blt'], weak:[], price:48.9 },
+  ham_cheese:          { strong:['ham and cheese','ham cheese','ham n cheese'], weak:[], price:47.9 },
+  butter_danish:       { strong:['butter danish','danish'], weak:[], price:44.2 },
+  chit_chat:           { strong:['chit chats','chit chat','chitchats','churro bites','doughnut bites','donut bites'], weak:[], price:27 },
+  cinnamon_roll:       { strong:['maple glazed cinnamon roll','glazed cinnamon roll','cinnamon roll'], weak:[], price:28.9 },
+  waffle_bites:        { strong:['waffle bites','mini waffles'], weak:['waffles'], price:30.8 },
+  s_bacon:             { strong:['side bacon','bacon side','side of bacon','bacon strips'], weak:['bacon'], price:20 },
+  s_biscuits_gravy:    { strong:['biscuits and gravy','biscuit and gravy','biscuit and peppercorn gravy','biscuits and peppercorn gravy'], weak:['biscuits'], price:16 },
+  s_buttered_toast:    { strong:['toast with butter','buttered toast','toast and butter'], weak:['toast'], price:15 },
+  s_cheddar_eggs:      { strong:['cheddar scrambled eggs','cheddar scramble','cheddar eggs','cheddar scrambled'], weak:['scrambled eggs','eggs'], price:18 },
+  s_cherry_tomato:     { strong:['cherry tomato salad','tomato salad'], weak:[], price:20 },
+  s_chicken_sausage:   { strong:['chicken sausage patties','chicken sausage'], weak:[], price:24 },
+  s_gf_toast:          { strong:['gluten free toast','gf toast','gluten friendly toast'], weak:[], price:4 },
+  s_goat_cheese_fondue:{ strong:['goat cheese fondue','goat cheese fondu','fondue','fondu'], weak:[], price:20 },
+  s_tomato_soup:       { strong:['heirloom tomato soup','tomato soup','heirloom soup'], weak:['soup'], price:37 },
+  s_sausage:           { strong:['sausage patties','pork sausage'], weak:['sausage'], price:24 },
+  s_seasonal_fruit:    { strong:['seasonal fresh fruit','seasonal fruit','fresh fruit','fruit cup','fruit bowl','fruit tray'], weak:['fruit'], price:28 },
+  s_potatoes:          { strong:['signature potatoes','breakfast potatoes','side potatoes'], weak:['potatoes'], price:20 },
+  s_sweet_potato_chips:{ strong:['sweet potato chips'], weak:[], price:17 },
+  s_turkey_bacon:      { strong:['turkey bacon'], weak:[], price:20 },
+  s_vegan_egg:         { strong:['vegan egg','just egg'], weak:[], price:5.8 },
+  s_vegan_sausage:     { strong:['vegan sausage patties','vegan sausage','plant based sausage'], weak:[], price:30 },
+  avocado_toast:       { strong:['avocado toast','avo toast'], weak:[], price:39.7 },
+  parfait:             { strong:['parfait','yogurt parfait'], weak:[], price:39.6 },
+};
+
+/* Words that are a choice on the item above them (bacon on a Sunrise Classic, decaf on coffee), so they become a note, not a new item */
+const GARDENER_CHOICES = ['egg','eggs','whites','white','scrambled','tortilla','tortillas','shells','flour','corn','wrap','sauce','sauces','side'];
+const SALAD_CHOICES    = ['dressing','dressings','wrap','wraps','tortilla','tortillas','chicken','croutons','side'];
+const CHOICE_WORDS = {
+  sunrise_classic:     ['bacon','sausage','strips','patties','patty'],
+  drip_coffee:         ['regular','decaf','caffeinated','cream','creamer'],
+  s_buttered_toast:    ['multigrain','sourdough','brioche','wheat','white'],
+  french_toast:        ['banana','pudding','strawberry','strawberries'],
+  buttermilk_pancakes: ['chocolate','chips','blueberry','blueberries'],
+  avocado_toast:       ['salmon'],
+  natalies_juice:      ['orange','carrot','ginger','turmeric','apple','pineapple','cucumber','celery','kale','zinc'],
+};
+function choiceWords(id){
+  const d = DISH_BY_ID[id]; if (!d) return [];
+  let w = CHOICE_WORDS[id] || [];
+  if (d.cat === "Gardener's") w = w.concat(GARDENER_CHOICES);
+  if (d.cat === 'Bowl') w = w.concat(SALAD_CHOICES);
+  return w;
+}
+
+// ── text helpers ──
+function keyOf(s){
+  return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/['’‘`´]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function eqWord(a,b){ return a===b || a+'s'===b || a===b+'s' || a+'es'===b || a===b+'es'; }
+function letters(s){ return (String(s).match(/[a-z]/gi) || []).length; }
+function tokenize(line){
+  const raw = line.replace(/([a-z])[\-\/–—]([a-z])/gi,'$1 $2').replace(/&/g,' & ').split(/\s+/).filter(Boolean);
+  return raw.map(r => ({ raw:r, key:keyOf(r).replace(/ /g,'') }));
+}
+function lev(a,b){
+  if (a===b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
+  let prev = Array.from({length:b.length+1}, (_,i)=>i);
+  for (let i=1;i<=a.length;i++){
+    const cur=[i];
+    for (let j=1;j<=b.length;j++) cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1] + (a[i-1]===b[j-1]?0:1));
+    prev=cur;
+  }
+  return prev[b.length];
+}
+
+/* every alias, longest first, so "cinnamon roll french toast" wins over "french toast" and "turkey bacon" over "bacon" */
+const ALIASES = (() => {
+  const list = [];
+  const add = (id, a, strong) => {
+    const o = typeof a === 'string' ? {a} : a;
+    const k = keyOf(o.a);
+    if (!k || list.some(x => x.id===id && x.text===k)) return;
+    list.push({ id, words:k.split(' '), text:k, nospace:k.replace(/ /g,''), len:k.length, strong, note:o.note || '' });
+  };
+  Object.entries(ORDER_NAMES).forEach(([id,def]) => {
+    if (!DISH_BY_ID[id]) return;
+    (def.strong||[]).forEach(a => add(id,a,true));
+    (def.weak||[]).forEach(a => add(id,a,false));
+  });
+  DISHES.forEach(d => add(d.id, shortName(d).replace(/\(.*?\)/g,''), true)); // the tool's own names too
+  return list.sort((a,b) => b.len-a.len || (b.strong-a.strong));
+})();
+
+function findMatches(tokens){
+  const idx = []; tokens.forEach((t,i) => { if (t.key) idx.push(i); });
+  const keys = idx.map(i => tokens[i].key);
+  const used = new Array(keys.length).fill(false);
+  const found = [];
+  for (const al of ALIASES){
+    const n = al.words.length; if (n > keys.length) continue;
+    for (let i=0; i+n<=keys.length; i++){
+      let ok = true;
+      for (let k=0;k<n;k++){ if (used[i+k] || !eqWord(keys[i+k], al.words[k])) { ok=false; break; } }
+      if (ok){ for (let k=0;k<n;k++) used[i+k]=true; found.push({ id:al.id, strong:al.strong, note:al.note, fuzzy:false, s:idx[i], e:idx[i+n-1] }); }
+    }
+  }
+  return { found, used, idx, keys };
+}
+/* forgiving pass for screenshot misreads like "Chorlzo" or "Belle Sa1ad"; anything found this way is flagged for a check */
+function findFuzzy(m){
+  const out = [];
+  for (const al of ALIASES){
+    if (!al.strong || al.len < 7) continue;
+    const n = al.words.length;
+    let best = null;
+    for (let size=Math.max(1,n-1); size<=n+1; size++){
+      for (let i=0; i+size<=m.keys.length; i++){
+        if (m.used.slice(i,i+size).some(Boolean)) continue;
+        const w = m.keys.slice(i,i+size).join('');
+        if (Math.abs(w.length - al.nospace.length) > 3) continue;
+        const sim = 1 - lev(w, al.nospace) / Math.max(w.length, al.nospace.length);
+        if (sim >= 0.84 && (!best || sim > best.sim)) best = { i, size, sim };
+      }
+    }
+    if (best){
+      for (let k=0;k<best.size;k++) m.used[best.i+k]=true;
+      out.push({ id:al.id, strong:true, note:al.note, fuzzy:true, s:m.idx[best.i], e:m.idx[best.i+best.size-1] });
+    }
+  }
+  return out;
+}
+
+/* loose best guess for a line we could not match, offered as a one tap fix */
+function guessDish(t){
+  const keys = tokenize(t).map(x => x.key.replace(/\d/g,'')).filter(k => k.length >= 2);
+  let best = null;
+  for (const al of ALIASES){
+    if (!al.strong || al.nospace.length < 5) continue;
+    const n = al.words.length;
+    for (let size = Math.max(1, n-1); size <= n+1; size++){
+      for (let i = 0; i + size <= keys.length; i++){
+        const w = keys.slice(i, i+size).join('');
+        const sim = 1 - lev(w, al.nospace) / Math.max(w.length, al.nospace.length);
+        if (sim >= 0.6 && (!best || sim > best.sim)) best = { id:al.id, sim };
+      }
+    }
+  }
+  return best ? best.id : '';
+}
+
+// ── quantities and prices ──
+function pricesIn(s){
+  const out = [];
+  String(s).replace(/(\$\s*)?(\d[\d,]*\.\d{2})(?!\d)|\$\s*(\d[\d,]*)/g, (_m,_d,dec,whole) => {
+    const v = parseFloat(String(dec || whole).replace(/,/g,'')); if (!isNaN(v)) out.push(v); return _m;
+  });
+  return out;
+}
+function extractQty(c){
+  let s = ' ' + String(c).toLowerCase() + ' ';
+  let m = s.match(/\b(?:qty|quantity|qnty)\s*[:#=x]?\s*(\d{1,3})\b/);
+  if (m && +m[1] >= 1) return { qty:+m[1], explicit:true };
+  s = s.replace(/\(.*?\)/g,' ')
+       .replace(/serves?\s*\d+(\s*(-|–|to)\s*\d+)?/g,' ')
+       .replace(/\$\s*\d[\d,]*(?:\.\d{1,2})?/g,' ')
+       .replace(/\b\d[\d,]*\.\d{1,2}\b/g,' ')
+       .replace(/\b\d{1,2}:\d{2}\s*(?:a\.?m\.?|p\.?m\.?)?/g,' ')
+       .replace(/\b\d{1,2}\s*(?:a\.?m\.?|p\.?m\.?)(?![a-z])/g,' ')
+       .replace(/\b\d{1,4}[\/.\-]\d{1,2}(?:[\/.\-]\d{2,4})?\b/g,' ')
+       .replace(/\b\d+\s*(?:-|–|to)\s*\d+\b/g,' ')
+       .replace(/\b\d+(?:\.\d+)?\s*(?:oz|ounces?|fl|lbs?|%|"|inch|in\.|guests?|people|ppl|pax|persons?)(?![a-z])/g,' ')
+       .replace(/#\s*\d+/g,' ');
+  m = s.match(/(?:^|\s)(\d{1,3})\s*[x×](?=\s|$)/) || s.match(/(?:^|\s)[x×]\s*(\d{1,3})(?=\s|$)/);
+  if (m && +m[1] >= 1) return { qty:+m[1], explicit:true };
+  const ints = [...s.matchAll(/(?:^|\s)(\d{1,3})(?=\s|$)/g)].map(x => +x[1]).filter(n => n>=1 && n<=99);
+  if (ints.length) return { qty:ints[0], explicit:true };
+  return { qty:1, explicit:false };
+}
+function qtyFrom(ctx, id){
+  const q = extractQty(ctx);
+  if (q.explicit) return q;
+  const prices = pricesIn(ctx).filter(p => p > 0);
+  if (prices.length >= 2){
+    const mx = Math.max(...prices), mn = Math.min(...prices), r = mx/mn, rr = Math.round(r);
+    if (rr >= 2 && rr <= 50 && Math.abs(r-rr) < 0.03) return { qty:rr, explicit:true };
+  }
+  const mp = (ORDER_NAMES[id] || {}).price;
+  if (prices.length && mp){
+    const r = Math.max(...prices)/mp, rr = Math.round(r);
+    if (rr >= 2 && rr <= 50 && Math.abs(r-rr)/rr < 0.02) return { qty:rr, explicit:true };
+  }
+  return { qty:1, explicit:false };
+}
+
+// ── line types ──
+const TOTAL_RE  = /\b(sub ?total|total|tax|taxes|tip|gratuity|service charge|delivery fee|service fee|fees?|discount|promo|coupon|payment|paid|balance|amount due|change due|refund|visa|mastercard|amex|discover|card ending)\b/i;
+const SKIP_RE   = /\b(items?|qty|quantity|price|description|amount|order ?(?:#|number|no|id)|check ?#|receipt|invoice|thank|thanks|phone|tel|email|e-?mail|www|https?|address|suite|server|cashier|customer|contact|company|guest count|head ?count|guests|serves|per person|pick ?up|pickup|delivery|deliver|due|ready|date|time|placed|ordered|location|store|catering order|morning belle|beltline|breton|wilson|standale|bridge st|grand rapids|walker)\b|\.com\b/i;
+const STAMP_RE  = /\b\d{1,2}:\d{2}\b|\b\d{1,2}\/\d{1,2}\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b|\(\d{3}\)|\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b|@/i;
+const MARKER_RE = /^\s*(?:[+•*>·]|[-–—]\s|add\b|adds\b|added\b|with\b|w\/|choose\b|choice\b|option\b|sub\b|substitute\b|no\b|extra\b|light\b|make it\b|on the side\b|style\b|flavor\b|dressing\b|egg whites?\b|bread\b|tortillas?\b|allerg|special instructions?\b|note\b)/i;
+const WRAP_RE   = /\b(wrap|wraps|wrapped|tortilla|tortillas|shells?)\b/;
+const PURE_WRAP_RE = /^(?:make it an? |as an? |add (?:warm )?|warm )?(?:wraps?|tortillas?|tortilla shells?|shells?)(?: please)?$/;
+const QTY_LINE_RE  = /^\s*(?:qty|quantity|qnty)\s*[:#=x]?\s*(\d{1,3})\b|^\s*[x×]\s*(\d{1,3})\s*$/i;
+
+function analyzeLine(text){
+  const low = String(text).startsWith(LOW_MARK);
+  const t = String(text).replace(LOW_MARK,'').replace(/\s+/g,' ').trim();
+  const tokens = tokenize(t);
+  const key = tokens.map(x => x.key).filter(Boolean).join(' ');
+  const m = findMatches(tokens);
+  let matches = m.found;
+  if (!matches.some(x => x.strong) && !TOTAL_RE.test(t) && !SKIP_RE.test(t) && !STAMP_RE.test(t)) matches = matches.concat(findFuzzy(m));
+  matches.sort((a,b) => a.s - b.s);
+  /* two names for the same dish on one line ("Regular or Decaf Schuil Drip Coffee") are one item */
+  for (let i = matches.length - 1; i > 0; i--){
+    const a = matches[i-1], b = matches[i];
+    const gap = tokens.slice(a.e + 1, b.s).map(x => x.raw).join(' ');
+    if (a.id === b.id && !/\d/.test(gap)){ a.e = b.e; a.note = a.note || b.note; a.fuzzy = a.fuzzy && b.fuzzy; a.strong = a.strong || b.strong; matches.splice(i, 1); }
+  }
+  matches.forEach((mt,i) => {
+    const s0 = i===0 ? 0 : mt.s, e0 = i===matches.length-1 ? tokens.length : matches[i+1].s;
+    const ctxTok = [];
+    for (let j=s0; j<e0; j++){ if (!matches.some(o => j>=o.s && j<=o.e)) ctxTok.push(tokens[j]); }
+    const ctx = ctxTok.map(x => x.raw).join(' ');
+    const q = qtyFrom(ctx, mt.id);
+    mt.qty = q.qty; mt.explicit = q.explicit;
+    mt.hasPrice = pricesIn(ctx).some(p => p > 0);
+    mt.ctx = ctx;
+    mt.ctxKey = keyOf(ctx);
+    mt.wrap = WRAP_RE.test(mt.ctxKey);
+  });
+  return { text:t, key, matches, low };
+}
+
+/* choices written on the same line as the item ("Coffee, one decaf") */
+function ctxNote(ctx, id){
+  const k = ' ' + keyOf(ctx) + ' ';
+  if (!choiceWords(id).filter(w => !/^(wraps?|tortillas?|shells|side|sauces?)$/.test(w)).some(w => k.includes(' ' + w))) return '';
+  const c = ctx.replace(/(\$\s*)?\d[\d,]*\.\d{2}/g,' ').replace(/\$\s*\d+/g,' ')
+    .replace(/(?:^|\s)\d{1,3}\s*[x×](?=\s|$)|(?:^|\s)[x×]\s*\d{1,3}(?=\s|$)/gi,' ').replace(/^\s*\d{1,3}\s+/,'')
+    .replace(/[()]/g,' ').replace(/^[\s+\-•*>·–—:,]+/,'').replace(/\s{2,}/g,' ').trim().replace(/[,;:]+$/,'');
+  return letters(c) >= 3 && c.length <= 70 ? c : '';
+}
+function addModifier(cur, t){
+  if (!cur) return;
+  let clean = t.replace(/(\$\s*)?\d[\d,]*\.\d{2}/g,' ').replace(/\$\s*\d+/g,' ').replace(/\(\s*[+]?\s*\)/g,' ').replace(/^[\s+\-•*>·–—:]+/,'')
+               .replace(/\s{2,}/g,' ').trim().replace(/[,;:]+$/,'');
+  if (letters(clean) < 2) return;
+  const k = keyOf(clean);
+  const d = DISH_BY_ID[cur.dishId];
+  if (d && d.tortillas && WRAP_RE.test(k)) cur.wrap = true;
+  if (PURE_WRAP_RE.test(k)) return;
+  if (clean.length > 70) clean = clean.slice(0,67) + '...';
+  if (!cur.notes.some(n => keyOf(n) === k)) cur.notes.push(clean);
+}
+
+/* Turn the lines of an order into items, notes, and lines we could not place */
+function parseOrderLines(lines){
+  const A = lines.map(analyzeLine);
+  const strongM = A.flatMap(L => L.matches.filter(m => m.strong && !m.fuzzy));
+  const pricedDoc = strongM.length > 0 && strongM.filter(m => m.explicit || m.hasPrice).length / strongM.length >= 0.5;
+  const qtyDoc    = strongM.length > 1 && strongM.filter(m => m.explicit).length / strongM.length >= 0.5;
+
+  const items = [], unmatched = [], modLines = new Set();
+  let cur = null, since = 99, pendingQty = null;
+
+  A.forEach((L, li) => {
+    const t = L.text;
+    if (!t) return;
+    const marker = MARKER_RE.test(t);
+    if (L.matches.length){
+      const asMod = cur && since <= 4 && (marker || L.matches.every(m =>
+        !m.explicit && !m.hasPrice && (m.id === cur.dishId || choiceWords(cur.dishId).some(w => (' '+L.key+' ').includes(' '+w)) || (!m.strong && pricedDoc))));
+      if (asMod){ addModifier(cur, t); modLines.add(li); since = 0; return; }
+      L.matches.forEach(m => {
+        const d = DISH_BY_ID[m.id];
+        let qty = m.qty, explicit = m.explicit;
+        if (!explicit && pendingQty){ qty = pendingQty; explicit = true; }
+        const it = { dishId:m.id, qty:Math.min(99, qty), explicit, priced:m.hasPrice, src:t, notes: m.note ? [m.note] : [],
+                     wrap: !!(d.tortillas && m.wrap), strong:m.strong, fuzzy:m.fuzzy, flag:'' };
+        const cn = ctxNote(m.ctx, m.id); if (cn && !it.notes.includes(cn)) it.notes.push(cn);
+        if (m.wrap && d.tortillas){ const extra = (m.ctxKey.match(/\b(corn|flour)\b/)||[])[1]; if (extra) it.notes.push(extra === 'corn' ? 'Corn tortillas' : 'Flour tortillas'); }
+        items.push(it); cur = it;
+      });
+      pendingQty = null; since = 0; return;
+    }
+    // a line with no menu item on it
+    const qm = t.match(QTY_LINE_RE);
+    if (qm && cur && since <= 3 && !cur.explicit){ cur.qty = Math.min(99, +(qm[1]||qm[2])); cur.explicit = true; since++; return; }
+    if (/^\s*\d{1,2}\s*[x×]?\s*$/.test(t)){ pendingQty = +t.match(/\d+/)[0]; return; }
+    pendingQty = null;
+    if (TOTAL_RE.test(t)){ cur = null; since = 99; return; }
+    if (SKIP_RE.test(t) || STAMP_RE.test(t)){ since++; return; }
+    const priced = pricesIn(t).some(p => p > 0);
+    const startsQty = /^\s*\d{1,2}\s*[x×]?\s+[a-z]{3,}/i.test(t);
+    if (cur && since <= 3 && !L.low && !startsQty && (marker || WRAP_RE.test(L.key) || (!priced && letters(t) >= 2 && t.length <= 70))){
+      addModifier(cur, t); modLines.add(li); since++; return;
+    }
+    if ((priced || startsQty || /(?:^|\s)\d{1,2}\s*[x×]\s/i.test(t)) && letters(t) >= 3){
+      const u = { dishId:'', qty:extractQty(t).qty, src:t, notes:[], wrap:false, unmatched:true, guess:guessDish(t) };
+      unmatched.push(u); cur = u; since = 0; return;
+    }
+    since++;
+  });
+
+  items.forEach(it => {
+    if (it.fuzzy) it.flag = 'Close match from the picture. Confirm the item.';
+    else if (!it.strong && !it.explicit && !it.priced) it.flag = 'Short name on the order. Confirm this is the right item.';
+    else if (qtyDoc && !it.explicit) it.flag = 'No quantity found, set to 1.';
+    else if (it.qty > 20) it.flag = 'Large quantity. Double check it.';
+  });
+  return { items, unmatched, modLines };
+}
+
+/* Name, date, time, guests, plates and order notes from anywhere on the order */
+const MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function findDates(ln){
+  const out = [];
+  const re1 = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4}))?/gi;
+  let m;
+  while ((m = re1.exec(ln))) out.push({ mo:MONTHS[m[1].slice(0,3).toLowerCase()], d:+m[2], y:m[3] ? +m[3] : null, at:m.index });
+  const re2 = /\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g;
+  while ((m = re2.exec(ln))) out.push({ y:+m[1], mo:+m[2], d:+m[3], at:m.index });
+  const re3 = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g;
+  while ((m = re3.exec(ln))) out.push({ mo:+m[1], d:+m[2], y:m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : null, at:m.index, weak:!m[3] });
+  const re4 = /\b(\d{1,2})[.-](\d{1,2})[.-](\d{2,4})\b/g;
+  while ((m = re4.exec(ln))) out.push({ mo:+m[1], d:+m[2], y:+m[3] < 100 ? 2000 + +m[3] : +m[3], at:m.index });
+  return out.filter(x => x.mo >= 1 && x.mo <= 12 && x.d >= 1 && x.d <= 31);
+}
+function findTimes(ln){
+  const out = []; let m;
+  const re1 = /\b(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?![a-z])/gi;
+  while ((m = re1.exec(ln))){
+    let h = +m[1]; const mi = m[2] ? +m[2] : 0; const pm = /p/i.test(m[3]);
+    if (h < 1 || h > 12 || mi > 59) continue;
+    if (pm && h !== 12) h += 12; if (!pm && h === 12) h = 0;
+    out.push({ h, mi });
+  }
+  if (!out.length){
+    const re2 = /\b([01]?\d|2[0-3]):([0-5]\d)\b/g;
+    while ((m = re2.exec(ln))) out.push({ h:+m[1], mi:+m[2] });
+  }
+  return out;
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function parseOrderInfo(lines, modLines){
+  const info = {};
+  const WANT  = /(pick ?up|delivery|deliver|due|ready|event|scheduled|fulfil|need|arriv|drop ?off|service date|catering date|order for|requested)/i;
+  const AVOID = /(order(?:ed)? (?:date|on|at|placed)|placed|ordered|created|printed|submitted|paid|receipt|transaction|purchased|sent)/i;
+  let bestD = null, bestT = null;
+  lines.forEach((ln, i) => {
+    const prevWant = i > 0 && lines[i-1].length < 40 && WANT.test(lines[i-1]);
+    const sc = (WANT.test(ln) ? 3 : 0) + (prevWant ? 2 : 0) - (AVOID.test(ln) ? 5 : 0);
+    findDates(ln).forEach(d => { const s = sc - (d.weak && !WANT.test(ln) ? 2 : 0); if (!bestD || s > bestD.s) bestD = { ...d, s, i }; });
+    findTimes(ln).forEach(t => { if (!bestT || sc > bestT.s) bestT = { ...t, s:sc, i }; });
+  });
+  if (bestD && bestD.s >= -1){
+    const now = new Date();
+    let y = bestD.y;
+    if (!y){ y = now.getFullYear(); if (new Date(y, bestD.mo-1, bestD.d) < new Date(now.getTime() - 60*864e5)) y++; }
+    info.date = `${y}-${pad2(bestD.mo)}-${pad2(bestD.d)}`;
+  }
+  if (bestT && bestT.s >= -1){
+    if (bestD && bestT.i === bestD.i) bestT.s += 2;
+    info.time = `${pad2(bestT.h)}:${pad2(bestT.mi)}`;
+  }
+
+  // guests
+  for (const ln of lines){
+    if (/serves|per person|\d\s*(?:-|–|to)\s*\d+\s*(?:guests|people)/i.test(ln)) continue;
+    const m = ln.match(/(?:guest count|head ?count|number of guests|# ?of guests|no\.? of guests|guests?|party size|attendees|people|ppl|pax)\s*[:#\-]?\s*(\d{1,4})\b(?![:.\/]\d)/i)
+           || ln.match(/\b(\d{1,4})\s*(?:guests|people|attendees|persons|ppl|pax)\b/i)
+           || (!STAMP_RE.test(ln) && ln.match(/\b(?:for|feeds|feeding|serving)\s+(\d{1,4})\b(?!\s*[:.\/\d])/i));
+    if (m && +m[1] >= 2 && +m[1] <= 2000){ info.guests = +m[1]; break; }
+  }
+
+  // name
+  const NAME_LABELS = ['event name','event title','catering name','order name','company name','company','organization','business name','business','client name','client','customer name','customer','guest name','contact name','contact','ordered by','order for','name'];
+  let bestName = null;
+  lines.forEach(ln => {
+    const m = ln.match(/^\s*([a-z][a-z .]{1,22}?)\s*[:\-–]\s*(.+)$/i);
+    if (!m) return;
+    const label = m[1].toLowerCase().replace(/\s+/g,' ').trim();
+    const rank = NAME_LABELS.indexOf(label);
+    if (rank < 0) return;
+    let v = m[2].replace(/\S+@\S+/g,'').replace(/\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g,'').replace(/\s{2,}/g,' ').trim();
+    if (letters(v) < 2 || /\b(qty|price|total|item)\b/i.test(v) || /\d{3,}/.test(v)) return;
+    if (v.length > 48) v = v.slice(0,48).trim();
+    if (!bestName || rank < bestName.rank) bestName = { v, rank };
+  });
+  if (bestName) info.name = bestName.v;
+
+  // plates and silverware
+  lines.forEach(ln => {
+    if (!/(plates?|utensils?|silverware|cutlery|napkins|place settings?|plasticware|flatware)/i.test(ln)) return;
+    if (/\b(no|none|without|decline|declined|not needed|dont|don't|do not)\b|:\s*(no|0)\b/i.test(ln)) { if (info.plates !== true) info.plates = false; }
+    else info.plates = true;
+  });
+
+  // order notes
+  const notes = [];
+  lines.forEach((ln, i) => {
+    if (modLines && modLines.has(i)) return;
+    const m = ln.match(/^\s*(special instructions?|special requests?|instructions|order notes?|notes?|comments?|allerg(?:y|ies)(?: notes?)?|kitchen notes?|delivery instructions|delivery notes?|requests?)\s*[:\-–]\s*(.*)$/i);
+    if (!m) return;
+    let v = m[2].trim();
+    if (!v && lines[i+1] && !analyzeLine(lines[i+1]).matches.length) v = lines[i+1].trim();
+    if (letters(v) >= 2 && !/^(none|n\/a|na|no)$/i.test(v)) notes.push(v);
+  });
+  if (notes.length) info.notes = [...new Set(notes)].join('\n');
+  return info;
+}
+
+// ── reading files ──
+const scriptLoads = {};
+function loadScript(src){
+  if (!scriptLoads[src]) scriptLoads[src] = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = src; s.async = true;
+    s.onload = res; s.onerror = () => { delete scriptLoads[src]; rej(new Error('The reader could not load. Check the internet connection and try again.')); };
+    document.head.appendChild(s);
+  });
+  return scriptLoads[src];
+}
+async function loadPdfLib(){
+  await loadScript(LIB.pdf);
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIB.pdfWorker;
+}
+let ocrWorkerP = null, ocrProgress = null;
+function getOcrWorker(){
+  if (!ocrWorkerP){
+    ocrWorkerP = (async () => {
+      await loadScript(LIB.tess);
+      const w = await Tesseract.createWorker('eng', 1, {
+        workerPath: LIB.tessWorker, corePath: LIB.tessCore, langPath: LIB.tessLang,
+        logger: m => { if (ocrProgress) ocrProgress(m); }
+      });
+      await w.setParameters({ preserve_interword_spaces:'1', user_defined_dpi:'300' });
+      return w;
+    })().catch(e => { ocrWorkerP = null; throw e; });
+  }
+  return ocrWorkerP;
+}
+function loadImage(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); res(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('unreadable')); };
+    img.src = url;
+  });
+}
+function scaleCanvas(src, s){
+  const c = document.createElement('canvas');
+  c.width = Math.round(src.width*s); c.height = Math.round(src.height*s);
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+/* dark mode screenshots read far better flipped to dark text on a light background */
+function lightenIfDark(c){
+  const x = c.getContext('2d', { willReadFrequently:true });
+  const img = x.getImageData(0, 0, c.width, c.height), p = img.data;
+  let sum = 0, n = 0;
+  for (let i=0; i<p.length; i+=4*97){ sum += 0.299*p[i] + 0.587*p[i+1] + 0.114*p[i+2]; n++; }
+  if (n && sum/n < 110){
+    for (let i=0; i<p.length; i+=4){ p[i]=255-p[i]; p[i+1]=255-p[i+1]; p[i+2]=255-p[i+2]; }
+    x.putImageData(img, 0, 0);
+  }
+}
+const LOW_MARK = '\u0001', LOW_CONF = 55;
+async function ocrRows(worker, canvas){
+  const { data } = await worker.recognize(canvas);
+  let lines = data.lines;
+  if (!lines || !lines.length){
+    lines = [];
+    (data.blocks || []).forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => lines.push(l))));
+  }
+  if (!lines.length) return { lines:(data.text || '').split('\n'), medH:0 };
+  const L = lines.filter(l => l.text && l.text.trim() && l.bbox).map(l => ({
+    t:l.text.replace(/\s+/g,' ').trim(), x0:l.bbox.x0, x1:l.bbox.x1, yc:(l.bbox.y0+l.bbox.y1)/2, h:Math.max(1, l.bbox.y1-l.bbox.y0),
+    c: typeof l.confidence === 'number' ? l.confidence : 100 }));
+  const hs = L.map(l => l.h).sort((a,b) => a-b);
+  const medH = hs.length ? hs[Math.floor(hs.length/2)] : 0;
+  /* table columns (item, qty, price) can come back as separate blocks, so put back together anything on the same row */
+  L.sort((a,b) => a.yc - b.yc);
+  const rows = [];
+  for (const l of L){
+    const r = rows.find(r => Math.abs(r.yc - l.yc) < Math.min(r.h, l.h)*0.5 && !r.items.some(i => l.x0 < i.x1 && l.x1 > i.x0));
+    if (r) r.items.push(l); else rows.push({ yc:l.yc, h:l.h, items:[l] });
+  }
+  rows.sort((a,b) => a.yc - b.yc);
+  /* rows the reader is unsure of are marked so they can still be items but never become kitchen notes */
+  return { lines: rows.map(r => {
+    const conf = r.items.reduce((s,i) => s + i.c, 0) / r.items.length;
+    return (conf < LOW_CONF ? LOW_MARK : '') + r.items.sort((a,b) => a.x0 - b.x0).map(i => i.t).join('   ');
+  }), medH };
+}
+async function ocrCanvas(canvas, progress){
+  progress('Getting the reader ready', 0.02);
+  const worker = await getOcrWorker();
+  lightenIfDark(canvas);
+  ocrProgress = m => { if (m.status === 'recognizing text') progress('Reading the text', m.progress); };
+  let res = await ocrRows(worker, canvas);
+  /* small text reads poorly, so enlarge and read once more */
+  if (res.medH && res.medH < 22 && canvas.width*canvas.height < 6e6){
+    const big = scaleCanvas(canvas, Math.min(3, 30/res.medH));
+    ocrProgress = m => { if (m.status === 'recognizing text') progress('Sharpening small text', m.progress); };
+    res = await ocrRows(worker, big);
+  }
+  ocrProgress = null;
+  return res.lines;
+}
+function pdfLines(items){
+  const pts = items.filter(it => it.str && it.str.trim()).map(it => ({ s:it.str, x:it.transform[4], y:it.transform[5], h:Math.abs(it.transform[3]) || it.height || 10 }));
+  pts.sort((a,b) => b.y - a.y || a.x - b.x);
+  const rows = [];
+  for (const p of pts){
+    const r = rows.find(r => Math.abs(r.y - p.y) <= Math.max(2, Math.min(r.h, p.h)*0.45));
+    if (r) r.items.push(p); else rows.push({ y:p.y, h:p.h, items:[p] });
+  }
+  rows.sort((a,b) => b.y - a.y);
+  return rows.map(r => r.items.sort((a,b) => a.x - b.x).map(i => i.s).join(' ').replace(/\s+/g,' ').trim());
+}
+async function readPdf(file, progress){
+  progress('Opening the PDF', 0.02);
+  await loadPdfLib();
+  const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const pages = Math.min(pdf.numPages, 12), out = [];
+  for (let p=1; p<=pages; p++){
+    const page = await pdf.getPage(p);
+    progress(`Reading page ${p} of ${pages}`, (p-1)/pages);
+    let lines = pdfLines((await page.getTextContent()).items);
+    if (lines.join('').replace(/\s/g,'').length < 25){
+      /* scanned page with no text layer, so read the picture of it */
+      const vp = page.getViewport({ scale:2.6 });
+      const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext:x, viewport:vp }).promise;
+      lines = await ocrCanvas(c, (msg, f) => progress(`Scanned page ${p} of ${pages}: ${msg.toLowerCase()}`, (p-1+f)/pages));
+    }
+    out.push(...lines);
+  }
+  return out;
+}
+async function readImage(file, progress){
+  progress('Opening the picture', 0.02);
+  let img;
+  try { img = await loadImage(file); }
+  catch (e) { throw new Error('That picture could not be opened. If it is an iPhone photo (HEIC), take a screenshot of it and upload the screenshot.'); }
+  const s = Math.min(1, 3000 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth*s); c.height = Math.round(img.naturalHeight*s);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+  return ocrCanvas(c, progress);
+}
+function readFileLines(file, progress){
+  const name = (file.name || '').toLowerCase();
+  if (file.type === 'application/pdf' || name.endsWith('.pdf')) return readPdf(file, progress);
+  if ((file.type || '').startsWith('image/') || /\.(png|jpe?g|webp|gif|bmp|heic|heif)$/.test(name)) return readImage(file, progress);
+  return Promise.reject(new Error(`"${file.name}" is not a screenshot or PDF. Upload a PNG, JPG, or PDF of the order.`));
+}
+
+// ── upload flow ──
+let orderMode = 'upload';
+let review = null;
+let uploadBusy = false;
+
+function setMode(m){
+  orderMode = m;
+  const up = m === 'upload';
+  document.getElementById('mode-upload-btn').classList.toggle('active', up);
+  document.getElementById('mode-manual-btn').classList.toggle('active', !up);
+  document.getElementById('mode-upload-btn').setAttribute('aria-selected', up);
+  document.getElementById('mode-manual-btn').setAttribute('aria-selected', !up);
+  document.getElementById('upload-view').hidden = !up;
+  document.getElementById('manual-view').hidden = up;
+  syncPickClass();
+}
+function syncPickClass(){
+  const reviewing = !document.getElementById('stage-review').hidden;
+  document.getElementById('panel-order').classList.toggle('upload-pick', orderMode === 'upload' && !reviewing);
+}
+function showStage(s){
+  ['pick','reading','review'].forEach(x => { document.getElementById('stage-' + x).hidden = x !== s; });
+  syncPickClass();
+}
+function openFilePicker(){ if (!uploadBusy) document.getElementById('file-input').click(); }
+function togglePasteBox(on){
+  document.getElementById('paste-box').hidden = !on;
+  if (on) setTimeout(() => document.getElementById('paste-text').focus(), 30);
+}
+function showUploadError(msg){
+  showStage('pick');
+  const el = document.getElementById('upload-error');
+  el.textContent = msg; el.hidden = false;
+}
+function setReading(title, msg, frac){
+  document.getElementById('reading-title').textContent = title;
+  document.getElementById('reading-status').textContent = msg;
+  document.getElementById('reading-fill').style.width = Math.max(3, Math.min(100, Math.round(frac*100))) + '%';
+}
+async function handleFiles(fileList){
+  const files = [...(fileList || [])].filter(Boolean);
+  if (!files.length || uploadBusy) return;
+  uploadBusy = true;
+  document.getElementById('upload-error').hidden = true;
+  showStage('reading');
+  const allLines = [], names = [];
+  try {
+    for (let i=0; i<files.length; i++){
+      const f = files[i], label = f.name && !/^image\.(png|jpe?g)$/i.test(f.name) ? f.name : 'Pasted screenshot';
+      names.push(label);
+      const lead = files.length > 1 ? `File ${i+1} of ${files.length}: ` : '';
+      const lines = await readFileLines(f, (msg, frac) => setReading('Reading ' + label, lead + msg, (i + (frac || 0)) / files.length));
+      allLines.push(...lines);
+    }
+    setReading('Matching menu items', 'Almost done', 1);
+    buildReview(allLines, names);
+  } catch (err) {
+    console.error(err);
+    showUploadError(err && err.message ? err.message : 'Something went wrong reading that file. Try another screenshot or enter it manually.');
+  } finally {
+    uploadBusy = false;
+    document.getElementById('file-input').value = '';
+  }
+}
+function readPastedText(){
+  const txt = document.getElementById('paste-text').value;
+  if (!txt.trim()){ document.getElementById('paste-text').focus(); return; }
+  document.getElementById('upload-error').hidden = true;
+  buildReview(txt.split(/\r?\n/), ['Pasted text']);
+}
+function buildReview(lines, names){
+  lines = lines.map(l => String(l).trim()).filter(l => l.replace(LOW_MARK,'').trim());
+  const res = parseOrderLines(lines);
+  const clean = lines.map(l => l.replace(LOW_MARK,''));
+  const info = parseOrderInfo(clean, res.modLines);
+  review = { items:res.items, unmatched:res.unmatched, info, notes:info.notes || '', raw:clean.join('\n'), names };
+  fillInfoFromUpload(info);
+  renderReview();
+  showStage('review');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function markFromUpload(el){
+  el.classList.add('from-upload');
+  const clear = () => { el.classList.remove('from-upload'); el.removeEventListener('input', clear); el.removeEventListener('change', clear); };
+  el.addEventListener('input', clear); el.addEventListener('change', clear);
+}
+function fillInfoFromUpload(info){
+  document.querySelectorAll('.from-upload').forEach(el => el.classList.remove('from-upload'));
+  const set = (id, v) => { if (v === undefined || v === null || v === '') return; const el = document.getElementById(id); el.value = v; markFromUpload(el); };
+  set('order-name', info.name);
+  set('order-date', info.date);
+  set('order-time', info.time);
+  set('order-guests', info.guests);
+  if (typeof info.plates === 'boolean'){
+    const cb = document.getElementById('plates-check'); cb.checked = info.plates;
+    markFromUpload(cb); cb.closest('.plates-toggle').classList.add('from-upload');
+    cb.addEventListener('change', () => cb.closest('.plates-toggle').classList.remove('from-upload'), { once:true });
+  }
+  updatePrintHeaders();
+}
+
+function escAttr(s){ return esc(s).replace(/"/g,'&quot;'); }
+function dishOptions(sel, blankLabel){
+  let h = sel ? '' : `<option value="" selected>${blankLabel}</option>`;
+  [...new Set(DISHES.map(d => d.cat))].forEach(cat => {
+    h += `<optgroup label="${escAttr(cat)}">`;
+    DISHES.filter(d => d.cat === cat).forEach(d => { h += `<option value="${d.id}"${d.id === sel ? ' selected' : ''}>${esc(shortName(d))}</option>`; });
+    h += '</optgroup>';
+  });
+  return h;
+}
+function qtyCtl(prefix, i, v){
+  return `<div class="qty-wrap">
+    <button class="qty-btn" type="button" onclick="${prefix}Qty(${i},-1)" aria-label="Less">−</button>
+    <input class="qty-input" type="number" min="1" max="99" value="${v}" id="${prefix}q_${i}" oninput="${prefix}SetQty(${i},this.value)" aria-label="Quantity">
+    <button class="qty-btn" type="button" onclick="${prefix}Qty(${i},1)" aria-label="More">+</button>
+  </div>`;
+}
+function renderReview(){
+  const R = review; if (!R) return;
+  const items = R.items, un = R.unmatched;
+  const counts = {}; items.forEach(it => { if (it.dishId) counts[it.dishId] = (counts[it.dishId] || 0) + 1; });
+  const nFlag = items.filter(it => it.flag).length, nOk = items.length - nFlag;
+  const from = R.names.length === 1 ? R.names[0] : `${R.names.length} files`;
+
+  let h = `<div class="review-head">
+    <div class="review-title">${items.length ? 'Here’s what we found' : 'We couldn’t find menu items'}</div>
+    <div class="review-sub">${items.length
+      ? `From <b>${esc(from)}</b>. Check anything marked in amber, fix what looks off, then load the order.`
+      : `Nothing in <b>${esc(from)}</b> matched the catering menu. Try a clearer screenshot, pick items below, or switch to Enter Manually.`}</div>
+    <div class="review-pills">
+      ${nOk ? `<span class="pill pill-green">${nOk} matched</span>` : ''}
+      ${nFlag ? `<span class="pill pill-amber">${nFlag} to check</span>` : ''}
+      ${un.length ? `<span class="pill pill-grey">${un.length} not matched</span>` : ''}
+    </div>
+  </div>`;
+
+  h += `<div class="review-section">Items</div>`;
+  if (!items.length) h += `<div class="rv-empty">No items yet. Use <b>Add an item</b> below or assign the lines we couldn’t match.</div>`;
+  items.forEach((it, i) => {
+    const d = DISH_BY_ID[it.dishId];
+    h += `<div class="rv-row${it.flag ? ' flag' : ''}">
+      <span class="rv-dot${it.flag ? ' amber' : ''}${!it.dishId ? ' grey' : ''}"></span>
+      <div class="rv-main">
+        <select class="rv-select" aria-label="Menu item" onchange="rvSetDish(${i},this.value)">${dishOptions(it.dishId, 'Choose an item')}</select>
+        ${it.flag ? `<div class="rv-flag">${esc(it.flag)}</div>` : ''}
+        ${it.notes.length ? `<div class="rv-note">Note: ${esc(it.notes.join(', '))}</div>` : ''}
+        ${it.dishId && counts[it.dishId] > 1 ? `<div class="rv-src">On the order more than once. Quantities add together.</div>` : ''}
+        ${it.src ? `<div class="rv-src" title="${escAttr(it.src)}">Read as: ${esc(it.src)}</div>` : ''}
+      </div>
+      <div class="rv-ctrls">
+        ${d && d.tortillas ? `<button type="button" class="wrap-chip${it.wrap ? ' on' : ''}" onclick="rvWrap(${i})"><span class="ico">🌯</span>Wrap</button>` : ''}
+        ${qtyCtl('rv', i, it.qty)}
+        <button class="rv-x" type="button" onclick="rvRemove(${i})" aria-label="Remove">×</button>
+      </div>
+    </div>`;
+  });
+  h += `<div class="rv-add"><button type="button" class="btn btn-ghost" onclick="rvAdd()">+ Add an item</button></div>`;
+
+  if (un.length){
+    h += `<div class="review-section">Lines we couldn’t match</div>`;
+    un.forEach((u, j) => {
+      h += `<div class="rv-row">
+        <span class="rv-dot grey"></span>
+        <div class="rv-main">
+          <div class="rv-src strong">${esc(u.src)}</div>
+          ${u.notes.length ? `<div class="rv-note">Note: ${esc(u.notes.join(', '))}</div>` : ''}
+          <select class="rv-select" aria-label="Assign to a menu item" onchange="unAssign(${j},this.value)">${dishOptions('', 'Skip this line')}</select>
+          ${u.guess ? `<div><button type="button" class="link-btn" onclick="unAssign(${j},'${u.guess}')">Looks like ${esc(shortName(DISH_BY_ID[u.guess]))}? Add it</button></div>` : ''}
+        </div>
+        <div class="rv-ctrls">${qtyCtl('un', j, u.qty)}</div>
+      </div>`;
+    });
+  }
+
+  const I = R.info, chips = [];
+  if (I.name) chips.push(['Name', I.name]);
+  if (I.date) chips.push(['Date', fmtDate(I.date)]);
+  if (I.time) chips.push(['Time', fmtTime(I.time)]);
+  if (I.guests) chips.push(['Guests', I.guests]);
+  if (typeof I.plates === 'boolean') chips.push(['Plates', I.plates ? 'Yes' : 'No']);
+  h += `<div class="review-section">Order details</div><div class="found-grid">`;
+  h += chips.length
+    ? chips.map(c => `<span class="found-chip"><b>${c[0]}</b>${esc(c[1])}</span>`).join('') + `<span class="found-none">Filled in above. Fill in anything missing.</span>`
+    : `<span class="found-none">No name, date, time, or guest count found. Fill them in above.</span>`;
+  h += `</div>`;
+
+  h += `<div class="review-notes"><label for="rv-notes">Notes for the whole order</label>
+    <textarea id="rv-notes" placeholder="Special instructions from the order land here" oninput="review.notes=this.value">${esc(R.notes)}</textarea></div>`;
+  h += `<details class="rv-raw"><summary>See everything the reader picked up</summary><pre>${esc(R.raw || 'Nothing readable was found.')}</pre></details>`;
+
+  document.getElementById('review-card').innerHTML = h;
+}
+function rvSetDish(i, v){
+  const it = review.items[i]; if (!it) return;
+  it.dishId = v; it.flag = '';
+  const d = DISH_BY_ID[v]; if (!d || !d.tortillas) it.wrap = false;
+  renderReview();
+}
+function rvQty(i, delta){
+  const it = review.items[i]; if (!it) return;
+  it.qty = Math.max(1, Math.min(99, it.qty + delta));
+  if (it.flag && /quantity/i.test(it.flag)) it.flag = '';
+  renderReview();
+}
+function rvSetQty(i, v){ const it = review.items[i]; if (it) it.qty = Math.max(1, Math.min(99, parseInt(v) || 1)); }
+function rvWrap(i){ const it = review.items[i]; if (it){ it.wrap = !it.wrap; renderReview(); } }
+function rvRemove(i){ review.items.splice(i, 1); renderReview(); }
+function rvAdd(){ review.items.push({ dishId:'', qty:1, src:'', notes:[], wrap:false, flag:'' }); renderReview(); }
+function unQty(j, delta){ const u = review.unmatched[j]; if (u){ u.qty = Math.max(1, Math.min(99, u.qty + delta)); renderReview(); } }
+function unSetQty(j, v){ const u = review.unmatched[j]; if (u) u.qty = Math.max(1, Math.min(99, parseInt(v) || 1)); }
+function unAssign(j, v){
+  const u = review.unmatched[j]; if (!u || !v) return;
+  review.unmatched.splice(j, 1);
+  const d = DISH_BY_ID[v];
+  review.items.push({ dishId:v, qty:u.qty, src:u.src, notes:u.notes, wrap:!!(d.tortillas && WRAP_RE.test(keyOf(u.src))), flag:'' });
+  renderReview();
+}
+function resetUpload(){
+  review = null;
+  document.getElementById('upload-error').hidden = true;
+  document.getElementById('paste-text').value = '';
+  togglePasteBox(false);
+  showStage('pick');
+}
+function applyReview(goBuild){
+  if (!review) return;
+  const picked = review.items.filter(it => it.dishId);
+  if (!picked.length){
+    alertInReview('Pick at least one item before loading the order.');
+    return;
+  }
+  clearAll();
+  Object.keys(checked).forEach(k => checked[k] = false);
+  const byDish = {};
+  picked.forEach(it => {
+    const d = DISH_BY_ID[it.dishId];
+    state[d.id] = Math.min(99, (state[d.id] || 0) + it.qty);
+    if (d.tortillas && it.wrap) tortState[d.id] = true;
+    const b = byDish[d.id] || (byDish[d.id] = { d, qty:0, notes:[] });
+    b.qty += it.qty; it.notes.forEach(n => { if (!b.notes.includes(n)) b.notes.push(n); });
+  });
+  const catNotes = {};
+  Object.values(byDish).forEach(b => { if (b.notes.length) (catNotes[b.d.cat] = catNotes[b.d.cat] || []).push(`${shortName(b.d)} ×${b.qty}: ${b.notes.join(', ')}`); });
+  DISHES.forEach(d => {
+    const input = document.getElementById('qty_' + d.id); if (input) input.value = state[d.id];
+    const chip = document.getElementById('tort_' + d.id); if (chip) chip.classList.toggle('on', !!tortState[d.id]);
+  });
+  Object.entries(catNotes).forEach(([cat, arr]) => {
+    catComments[cat] = arr.join('\n');
+    const ta = document.getElementById('cmt_' + slugify(cat));
+    if (ta){ ta.value = catComments[cat]; requestAnimationFrame(() => { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 4) + 'px'; }); }
+  });
+  finalComment = (review.notes || '').trim();
+  document.getElementById('final-comment-input').value = finalComment;
+  updateCount(); updatePrintHeaders();
+
+  const n = Object.keys(byDish).length, from = review.names.length === 1 ? review.names[0] : `${review.names.length} files`;
+  document.getElementById('loaded-banner-text').innerHTML = `<b>Loaded ${n} item${n === 1 ? '' : 's'}</b> from ${esc(from)}. Highlighted rows came from the order. Change anything below, then view the Build Sheet.`;
+  document.getElementById('loaded-banner').hidden = false;
+  review = null;
+  showStage('pick');
+  setMode('manual');
+  if (goBuild) switchTab('build'); else window.scrollTo({ top:0, behavior:'smooth' });
+}
+function alertInReview(msg){
+  let el = document.getElementById('review-alert');
+  if (!el){ el = document.createElement('div'); el.id = 'review-alert'; el.className = 'upload-error'; document.getElementById('stage-review').appendChild(el); }
+  el.textContent = msg; el.hidden = false;
+  setTimeout(() => { el.hidden = true; }, 4000);
+}
+
+/* drag and drop anywhere on the page, and Ctrl+V / ⌘V for copied screenshots */
+function orderTabOpen(){ return document.getElementById('panel-order').classList.contains('active'); }
+const dropZoneEl = document.getElementById('drop-zone');
+['dragenter','dragover'].forEach(ev => document.addEventListener(ev, e => {
+  if (!e.dataTransfer || ![...e.dataTransfer.types].includes('Files')) return;
+  e.preventDefault();
+  if (orderTabOpen() && orderMode === 'upload') dropZoneEl.classList.add('drag');
+}));
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) dropZoneEl.classList.remove('drag'); });
+document.addEventListener('drop', e => {
+  if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+  e.preventDefault(); dropZoneEl.classList.remove('drag');
+  if (!orderTabOpen()) return;
+  if (orderMode !== 'upload') setMode('upload');
+  handleFiles(e.dataTransfer.files);
+});
+document.addEventListener('paste', e => {
+  if (!orderTabOpen() || orderMode !== 'upload') return;
+  const files = [...((e.clipboardData && e.clipboardData.files) || [])].filter(f => (f.type || '').startsWith('image/') || f.type === 'application/pdf');
+  if (files.length){ e.preventDefault(); handleFiles(files); }
+});
 
 // ── INIT ─────────────────────────────────────────────────
 buildOrderEntry();

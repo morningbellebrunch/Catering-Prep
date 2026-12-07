@@ -457,6 +457,53 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
 .found-missing{font-size:12px;font-weight:700;color:#8c3322}
 .order-info-input.missing{background:rgba(252,130,109,.14);box-shadow:inset 0 0 0 2px var(--mb-coral)}
 
+/* ── Build With Guest ─────────────────────────────────── */
+.bld-start{max-width:920px;padding:20px 22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bld-start-main{flex:1;min-width:260px}
+.bld-guests{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bld-guests label{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
+.bld-guest-input{width:64px!important;height:40px!important;font-size:20px!important}
+.bld-styles,.bld-toggles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;max-width:920px}
+.bld-chip{padding:9px 16px;border-radius:999px;border:none;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink-soft);
+  background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px var(--hairline);transition:background .18s,color .18s,transform .16s var(--ease-liquid)}
+.bld-chip:hover{transform:translateY(-1px)}
+.bld-chip.on{color:#fff;background:linear-gradient(160deg,var(--mb-teal),#2f4a54)}
+.bld-chip.tog.on{color:#1d3308;background:linear-gradient(160deg,var(--mb-green),#7fb43f)}
+.bld-chip small{display:block;font-size:10px;font-weight:600;opacity:.8}
+.bld-meters{max-width:920px;padding:16px 20px;margin:6px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.meter-label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.meter-label span:last-child{color:var(--ink-soft);font-weight:600}
+.meter-track{height:8px;border-radius:5px;background:var(--hairline);overflow:hidden}
+.meter-fill{height:100%;border-radius:5px;transition:width .3s var(--ease-out)}
+.meter-fill.short{background:linear-gradient(90deg,var(--mb-coral),#e5654d)}
+.meter-fill.right{background:linear-gradient(90deg,var(--mb-green),#7fb43f)}
+.meter-fill.heavy{background:linear-gradient(90deg,var(--mb-amber),#e0932a)}
+.meter-note{font-size:10.5px;font-weight:700;margin-top:5px}
+.meter-note.short{color:#8c3322}.meter-note.right{color:#3B6D11}.meter-note.heavy{color:#8a5108}
+.bld-group{max-width:920px;margin-bottom:14px}
+.bld-group .cat-header{border-radius:0}
+.bld-row{display:flex;align-items:center;gap:12px;padding:10px 18px;border-top:1px solid var(--hairline);flex-wrap:wrap}
+.bld-row .rv-main{min-width:200px}
+.bld-serves{font-size:11px;color:var(--ink-faint)}
+.bld-add{padding:10px 18px;border-top:1px solid var(--hairline);display:flex;gap:8px;align-items:center}
+.bld-add .rv-select{max-width:300px}
+/* guest summary */
+.quote{max-width:760px;margin:0 auto;padding:10px 6px;color:#2b3a40;font-family:var(--ui)}
+.q-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--mb-green);padding-bottom:14px;margin-bottom:18px}
+.q-brand{font-family:var(--brand);font-size:30px;font-weight:700;letter-spacing:.06em;color:var(--mb-charcoal)}
+.q-brand small{display:block;font-family:var(--ui);font-size:11px;letter-spacing:.22em;color:var(--mb-green);font-weight:700}
+.q-meta{text-align:right;font-size:12px;line-height:1.6;color:var(--ink-soft)}
+.q-meta b{color:var(--ink)}
+.q-title{font-family:var(--brand);font-size:22px;margin:0 0 4px}
+.q-sub{font-size:12.5px;color:var(--ink-soft);margin-bottom:18px}
+.q-cat{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mb-teal);margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--hairline)}
+.q-item{display:flex;gap:12px;padding:7px 0;border-bottom:1px dotted rgba(60,92,104,.2);font-size:13px}
+.q-qty{min-width:34px;font-weight:800;color:var(--mb-teal)}
+.q-name{flex:1;font-weight:700}
+.q-name small{display:block;font-weight:500;color:var(--ink-soft);font-size:11.5px;margin-top:2px}
+.q-serves{font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.q-foot{margin-top:26px;padding-top:12px;border-top:3px solid var(--mb-green);font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+
 /* ── Responsive ───────────────────────────────────────── */
 @media(max-width:640px){
   .top-bar{padding:14px 16px}
@@ -485,7 +532,8 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
     background:#fff!important;box-shadow:none!important;border:1px solid var(--hairline)!important}
   .glass::after,.glass::before{display:none!important}
   .panel{display:none!important;padding:0}
-  body.print-build #panel-build, body.print-build #panel-checklist, body.print-checklist #panel-checklist{display:block!important}
+  body.print-build #panel-build, body.print-build #panel-checklist, body.print-checklist #panel-checklist, body.print-quote #panel-quote{display:block!important}
+  .q-item{page-break-inside:avoid;break-inside:avoid}
   /* page breaks are ignored inside flex layouts and clipped boxes in Safari and Chrome, so print as plain blocks */
   html,body,.app{display:block!important;height:auto!important;overflow:visible!important}
   .glass{overflow:visible!important}
@@ -533,6 +581,10 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
         Enter Manually
       </button>
+      <button class="mode-btn" id="mode-builder-btn" role="tab" aria-selected="false" onclick="setMode('builder')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M18 8v6M15 11h6"/></svg>
+        Build With Guest
+      </button>
     </div>
 
     <div class="order-info-bar glass">
@@ -553,7 +605,7 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
       <div class="order-info-divider"></div>
       <div class="order-info-field" style="min-width:100px;max-width:120px">
         <label for="order-guests">Guests</label>
-        <input class="order-info-input" id="order-guests" type="number" min="0" placeholder="0" oninput="updatePrintHeaders()">
+        <input class="order-info-input" id="order-guests" type="number" min="0" placeholder="0" oninput="updatePrintHeaders();guestsFromTop(this.value)">
       </div>
       <div class="order-info-divider"></div>
       <div class="order-info-field" style="min-width:190px;flex:0">
@@ -612,6 +664,37 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
       </div>
     </div>
 
+    <!-- ── Build With Guest ── -->
+    <div id="builder-view" hidden>
+      <div class="bld-start glass glass-lg">
+        <div class="bld-start-main">
+          <div class="uz-title">Build an order with your guest</div>
+          <div class="uz-sub" style="margin:4px 0 0;text-align:left;max-width:none">Enter the headcount and the moment. We start a balanced spread sized to the group. Swap, add, and adjust together, then send it to the kitchen or print a summary for the guest.</div>
+        </div>
+        <div class="bld-guests">
+          <label for="bld-guests">Guests</label>
+          <div class="qty-wrap">
+            <button class="qty-btn" type="button" onclick="bldGuests(-5)">−</button>
+            <input class="qty-input bld-guest-input" type="number" min="1" max="999" id="bld-guests" value="20" oninput="bldGuestsInput(this.value)">
+            <button class="qty-btn" type="button" onclick="bldGuests(5)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="bld-styles" id="bld-styles"></div>
+      <div class="bld-toggles" id="bld-toggles"></div>
+      <div class="order-actions" style="margin-top:4px">
+        <button class="btn btn-ghost" onclick="bldStart()">↻ Start a fresh spread</button>
+      </div>
+      <div class="bld-meters glass" id="bld-meters"></div>
+      <div id="bld-groups"></div>
+      <div class="review-actions">
+        <button class="btn btn-primary" onclick="bldSend(true)">Send to Kitchen and View Build Sheet →</button>
+        <button class="btn btn-green" onclick="bldQuote()">Guest Summary PDF</button>
+        <button class="btn btn-ghost" onclick="bldSend(false)">Send and Edit Manually</button>
+      </div>
+      <div class="upload-error" id="bld-alert" hidden></div>
+    </div>
+
     <!-- ── Enter Manually ── -->
     <div id="manual-view" hidden>
       <div class="loaded-banner glass" id="loaded-banner" hidden>
@@ -663,6 +746,9 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
     </div>
     <div id="build-content"></div>
   </div>
+
+  <!-- ══ GUEST SUMMARY (print only) ═════════════════════ -->
+  <div id="panel-quote" class="panel"></div>
 
   <!-- ══ TAB 3: BAG CHECKLIST ════════════════════════════ -->
   <div id="panel-checklist" class="panel">
@@ -2381,13 +2467,12 @@ let uploadBusy = false;
 
 function setMode(m){
   orderMode = m;
-  const up = m === 'upload';
-  document.getElementById('mode-upload-btn').classList.toggle('active', up);
-  document.getElementById('mode-manual-btn').classList.toggle('active', !up);
-  document.getElementById('mode-upload-btn').setAttribute('aria-selected', up);
-  document.getElementById('mode-manual-btn').setAttribute('aria-selected', !up);
-  document.getElementById('upload-view').hidden = !up;
-  document.getElementById('manual-view').hidden = up;
+  ['upload','manual','builder'].forEach(x => {
+    const on = x === m, btn = document.getElementById('mode-' + x + '-btn');
+    btn.classList.toggle('active', on); btn.setAttribute('aria-selected', on);
+    document.getElementById(x + '-view').hidden = !on;
+  });
+  if (m === 'builder') openBuilder();
   syncPickClass();
 }
 function syncPickClass(){
@@ -2724,24 +2809,214 @@ function alertInReview(msg){
 /* drag and drop anywhere on the page, and Ctrl+V / ⌘V for copied screenshots */
 function orderTabOpen(){ return document.getElementById('panel-order').classList.contains('active'); }
 const dropZoneEl = document.getElementById('drop-zone');
-['dragenter','dragover'].forEach(ev => document.addEventListener(ev, e => {
-  if (!e.dataTransfer || ![...e.dataTransfer.types].includes('Files')) return;
-  e.preventDefault();
-  if (orderTabOpen() && orderMode === 'upload') dropZoneEl.classList.add('drag');
-}));
-document.addEventListener('dragleave', e => { if (!e.relatedTarget) dropZoneEl.classList.remove('drag'); });
-document.addEventListener('drop', e => {
-  if (!e.dataTransfer || !e.dataTransfer.files.length) return;
-  e.preventDefault(); dropZoneEl.classList.remove('drag');
-  if (!orderTabOpen()) return;
+/* files can arrive in dataTransfer.files or only in dataTransfer.items (Safari, Outlook, Mail), so read both */
+function droppedFiles(dt){
+  const out = [];
+  [...(dt.files || [])].forEach(f => out.push(f));
+  if (!out.length) [...(dt.items || [])].forEach(it => { if (it.kind === 'file'){ const f = it.getAsFile(); if (f) out.push(f); } });
+  return out;
+}
+/* a picture dragged from a web page or email arrives as a link, so fetch it when the browser allows */
+async function droppedLink(dt){
+  let url = (dt.getData('text/uri-list') || '').split('\n').find(u => u && !u.startsWith('#')) || '';
+  if (!url){ const m = (dt.getData('text/html') || '').match(/<img[^>]+src="([^"]+)"/i); if (m) url = m[1]; }
+  if (!url) return null;
+  try {
+    const r = await fetch(url); if (!r.ok) throw 0;
+    const blob = await r.blob();
+    if (!/^image\/|pdf/.test(blob.type)) throw 0;
+    return new File([blob], (url.split('/').pop() || 'order').split('?')[0] || 'order', { type: blob.type });
+  } catch (e) { return null; }
+}
+let dragDepth = 0;
+document.addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; dropZoneEl.classList.add('drag'); });
+document.addEventListener('dragover', e => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'; dropZoneEl.classList.add('drag'); });
+document.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) dropZoneEl.classList.remove('drag'); });
+document.addEventListener('drop', async e => {
+  e.preventDefault();              /* never let the browser open the file or follow a dropped link */
+  dragDepth = 0; dropZoneEl.classList.remove('drag');
+  const dt = e.dataTransfer; if (!dt) return;
+  if (!orderTabOpen()) switchTab('order');
   if (orderMode !== 'upload') setMode('upload');
-  handleFiles(e.dataTransfer.files);
+  if (uploadBusy){ showUploadNote('Still reading the last order. Drop this one again when it finishes.'); return; }
+  let files = droppedFiles(dt);
+  if (!files.length){ const f = await droppedLink(dt); if (f) files = [f]; }
+  if (!files.length){
+    showUploadError('That came in as a link, not a file. Save the order to your computer first, then drop it here or tap Choose Screenshot or PDF.');
+    return;
+  }
+  handleFiles(files);
 });
+function showUploadNote(msg){ const el = document.getElementById('upload-error'); el.textContent = msg; el.hidden = false; }
 document.addEventListener('paste', e => {
   if (!orderTabOpen() || orderMode !== 'upload') return;
   const files = [...((e.clipboardData && e.clipboardData.files) || [])].filter(f => (f.type || '').startsWith('image/') || f.type === 'application/pdf');
   if (files.length){ e.preventDefault(); handleFiles(files); }
 });
+
+// ══ BUILD WITH GUEST ═══════════════════════════════════
+/* Catering trays serve 4 to 6. The builder plans on 5 per tray, so a spread lands right for the room without running short. */
+const TRAY_SERVES = 5;
+const DRINK_CUPS = { drip_coffee:12, iced_tea:8, orange_juice:8, natalies_juice:1 };
+const ROLE_OF = { Beverage:'drink', Pastry:'pastry', Side:'side' };
+function roleOf(d){ return ROLE_OF[d.cat] || 'main'; }
+function servesOf(d){ if (DRINK_CUPS[d.id]) return DRINK_CUPS[d.id]; if (d.id === 's_vegan_egg' || d.id === 's_gf_toast') return 1; return TRAY_SERVES; }
+const ROLES = [
+  { key:'main',   label:'Mains',    note:'One serving per guest', target:g => g },
+  { key:'side',   label:'Sides',    note:'About one side serving per guest', target:g => g },
+  { key:'pastry', label:'Pastries', note:'Half the room takes one', target:g => Math.ceil(g/2) },
+  { key:'drink',  label:'Drinks',   note:'Cups, about one per guest', target:g => g },
+];
+const BLD_STYLES = {
+  breakfast:{ label:'Breakfast', sub:'Morning meeting',  mains:[['sunrise_classic',3],['garden_grain',2],['crfr_toast',2]], sides:['s_seasonal_fruit','s_bacon'], pastry:['chit_chat'], drinks:[['drip_coffee',.6],['orange_juice',.4]] },
+  brunch:   { label:'Brunch',    sub:'Showers and celebrations', mains:[['meat_lovers',2],['french_toast',2],['avocado_toast',1],['belle_salad',1]], sides:['s_seasonal_fruit','s_bacon'], pastry:['cinnamon_roll'], drinks:[['drip_coffee',.5],['orange_juice',.5]] },
+  lunch:    { label:'Lunch',     sub:'Office lunch', mains:[['mb_wrap',2],['pesto_chicken',2],['belle_salad',1]], sides:['s_seasonal_fruit','s_cherry_tomato'], pastry:['waffle_bites'], drinks:[['iced_tea',1]] },
+};
+const BLD_TOGGLES = [['veg','Vegetarian option'],['gf','Gluten friendly option'],['pastry','Pastries'],['drinks','Drinks']];
+const bld = { guests:20, style:'breakfast', opts:{ veg:true, gf:false, pastry:true, drinks:true }, lines:[], started:false };
+
+function splitTrays(total, weights){
+  const sum = weights.reduce((a,b) => a+b, 0);
+  const out = weights.map(w => Math.floor(total * w / sum));
+  let left = total - out.reduce((a,b) => a+b, 0);
+  const order = weights.map((w,i) => [total*w/sum - out[i], i]).sort((a,b) => b[0]-a[0]);
+  for (let k = 0; left > 0; k++, left--) out[order[k % order.length][1]]++;
+  return out;
+}
+function bldStart(){
+  const g = bld.guests, st = BLD_STYLES[bld.style], lines = [];
+  let mains = st.mains.slice();
+  if (bld.opts.veg && !mains.some(([id]) => ['garden_grain','truffled_mushroom','goat_cheese_wrap','avocado_toast','belle_salad','french_toast','crfr_toast','buttermilk_pancakes'].includes(id))) mains.push(['garden_grain',1]);
+  if (bld.opts.gf && !mains.some(([id]) => ['garden_grain','truffled_mushroom','belle_salad','parfait'].includes(id))) mains.push(['truffled_mushroom',1]);
+  const mainTrays = Math.max(1, Math.ceil(g / TRAY_SERVES));
+  if (mainTrays < mains.length) mains = mains.slice(0, mainTrays);
+  splitTrays(mainTrays, mains.map(m => m[1])).forEach((q, i) => { if (q) lines.push({ id:mains[i][0], qty:q, note:'' }); });
+  const sideTrays = Math.max(1, Math.ceil(g / (TRAY_SERVES * st.sides.length)));
+  st.sides.forEach(id => lines.push({ id, qty:sideTrays, note:'' }));
+  if (bld.opts.pastry) st.pastry.forEach(id => lines.push({ id, qty:Math.max(1, Math.ceil(g / 2 / TRAY_SERVES / st.pastry.length)), note:'' }));
+  if (bld.opts.drinks) st.drinks.forEach(([id, share]) => lines.push({ id, qty:Math.max(1, Math.ceil(g * share / DRINK_CUPS[id])), note:'' }));
+  bld.lines = lines; bld.started = true;
+  renderBuilder();
+}
+function openBuilder(){
+  const g = parseInt(document.getElementById('order-guests').value);
+  if (g > 0 && g !== bld.guests){ bld.guests = g; document.getElementById('bld-guests').value = g; if (bld.started) bldStart(); }
+  if (!bld.started) bldStart(); else renderBuilder();
+}
+function bldGuests(delta){ bldGuestsInput(Math.max(1, bld.guests + delta)); document.getElementById('bld-guests').value = bld.guests; }
+function bldGuestsInput(v){
+  const g = Math.max(1, Math.min(999, parseInt(v) || 1)); bld.guests = g;
+  document.getElementById('order-guests').value = g; updatePrintHeaders();
+  clearTimeout(bldGuestsInput.t); bldGuestsInput.t = setTimeout(bldStart, 350);
+}
+/* the top Guests field and the builder's Guests counter are one number */
+function guestsFromTop(v){
+  const g = parseInt(v); if (!(g > 0)) return;
+  bld.guests = Math.min(999, g);
+  const el = document.getElementById('bld-guests'); if (el) el.value = bld.guests;
+  if (orderMode === 'builder'){ clearTimeout(guestsFromTop.t); guestsFromTop.t = setTimeout(bldStart, 350); }
+  else bld.started = false;
+}
+function bldStyle(k){ bld.style = k; bldStart(); }
+function bldToggle(k){ bld.opts[k] = !bld.opts[k]; bldStart(); }
+function bldQty(i, d){ const l = bld.lines[i]; if (!l) return; l.qty = Math.max(1, Math.min(99, l.qty + d)); renderBuilder(); }
+function bldSetQty(i, v){ const l = bld.lines[i]; if (l){ l.qty = Math.max(1, Math.min(99, parseInt(v) || 1)); renderMeters(); } }
+function bldSetNote(i, v, el){ const l = bld.lines[i]; if (l){ l.note = v; if (el) el.classList.toggle('alert', ALLERGY_RE.test(v)); } }
+function bldSwap(i, id){ const l = bld.lines[i]; if (l && id){ l.id = id; renderBuilder(); } }
+function bldRemove(i){ bld.lines.splice(i, 1); renderBuilder(); }
+function bldAdd(sel){ if (!sel.value) return; const d = DISH_BY_ID[sel.value]; bld.lines.push({ id:d.id, qty:1, note:'' }); renderBuilder(); }
+function roleServings(role){ return bld.lines.filter(l => roleOf(DISH_BY_ID[l.id]) === role).reduce((s, l) => s + l.qty * servesOf(DISH_BY_ID[l.id]), 0); }
+function renderMeters(){
+  const g = bld.guests;
+  document.getElementById('bld-meters').innerHTML = ROLES.filter(r => (r.key !== 'pastry' || bld.opts.pastry || roleServings('pastry')) && (r.key !== 'drink' || bld.opts.drinks || roleServings('drink'))).map(r => {
+    const have = roleServings(r.key), need = r.target(g), pct = need ? have / need : 0;
+    const cls = pct < 0.9 ? 'short' : pct > 1.35 ? 'heavy' : 'right';
+    const msg = cls === 'short' ? `Short about ${Math.ceil((need - have) / (r.key === 'drink' ? 8 : TRAY_SERVES))} ${r.key === 'drink' ? 'carafe' : 'tray'}${need - have > (r.key === 'drink' ? 8 : TRAY_SERVES) ? 's' : ''}` : cls === 'heavy' ? 'Generous, room to trim' : 'Right for the room';
+    return `<div><div class="meter-label"><span>${r.label}</span><span>${have} of ${need} ${r.key === 'drink' ? 'cups' : 'servings'}</span></div>
+      <div class="meter-track"><div class="meter-fill ${cls}" style="width:${Math.min(100, Math.round(pct*100))}%"></div></div>
+      <div class="meter-note ${cls}">${msg}</div></div>`;
+  }).join('');
+}
+function roleOptions(role, sel, blank){
+  let h = blank ? `<option value="" selected>${blank}</option>` : '';
+  [...new Set(DISHES.map(d => d.cat))].forEach(cat => {
+    const ds = DISHES.filter(d => d.cat === cat && roleOf(d) === role); if (!ds.length) return;
+    h += `<optgroup label="${escAttr(cat)}">` + ds.map(d => `<option value="${d.id}"${d.id === sel ? ' selected' : ''}>${esc(shortName(d))}</option>`).join('') + '</optgroup>';
+  });
+  return h;
+}
+const ROLE_COLORS = { main:CAT_COLORS["Gardener's"], side:CAT_COLORS.Side, pastry:CAT_COLORS.Pastry, drink:CAT_COLORS.Beverage };
+function renderBuilder(){
+  document.getElementById('bld-styles').innerHTML = Object.entries(BLD_STYLES).map(([k, v]) =>
+    `<button type="button" class="bld-chip${bld.style === k ? ' on' : ''}" onclick="bldStyle('${k}')">${v.label}<small>${v.sub}</small></button>`).join('');
+  document.getElementById('bld-toggles').innerHTML = BLD_TOGGLES.map(([k, label]) =>
+    `<button type="button" class="bld-chip tog${bld.opts[k] ? ' on' : ''}" onclick="bldToggle('${k}')">${bld.opts[k] ? '✓ ' : '+ '}${label}</button>`).join('');
+  renderMeters();
+  document.getElementById('bld-groups').innerHTML = ROLES.map(r => {
+    const rows = bld.lines.map((l, i) => ({ l, i })).filter(x => roleOf(DISH_BY_ID[x.l.id]) === r.key);
+    if (!rows.length && ((r.key === 'pastry' && !bld.opts.pastry) || (r.key === 'drink' && !bld.opts.drinks))) return '';
+    const cc = ROLE_COLORS[r.key];
+    return `<div class="bld-group glass"><div class="cat-header" style="background:${cc.bg};color:${cc.fg}"><span class="dot"></span>${r.label}<span style="margin-left:auto;font-weight:600;letter-spacing:.04em;text-transform:none">${r.note}</span></div>
+      ${rows.map(({ l, i }) => { const d = DISH_BY_ID[l.id], sv = servesOf(d);
+        return `<div class="bld-row">
+          <div class="rv-main">
+            <select class="rv-select" aria-label="Swap item" onchange="bldSwap(${i},this.value)">${roleOptions(r.key, l.id)}</select>
+            <div class="bld-serves">${r.key === 'drink' ? `${sv} cup${sv > 1 ? 's' : ''} each, ${l.qty * sv} total` : `Serves about ${sv === 1 ? '1 each' : '4 to 6 each'}, ${l.qty * sv} servings`}</div>
+            ${noteInput('bld', i, l.note)}
+          </div>
+          <div class="rv-ctrls">${qtyCtl('bld', i, l.qty)}<button class="rv-x" type="button" onclick="bldRemove(${i})" aria-label="Remove">×</button></div>
+        </div>`; }).join('')}
+      <div class="bld-add"><select class="rv-select" onchange="bldAdd(this)">${roleOptions(r.key, '', '+ Add ' + ({main:'a main',side:'a side',pastry:'a pastry',drink:'a drink'})[r.key])}</select></div>
+    </div>`;
+  }).join('');
+}
+function bldCheckInfo(){
+  const miss = missingInfo();
+  if (!miss.length) return true;
+  miss.forEach(([id]) => { const el = document.getElementById(id); el.classList.add('missing'); el.addEventListener('input', () => el.classList.remove('missing'), { once:true }); });
+  const a = document.getElementById('bld-alert');
+  a.textContent = `Add the ${miss.map(m => m[1].toLowerCase()).join(', ')} above first.`; a.hidden = false;
+  setTimeout(() => { a.hidden = true; }, 6000);
+  window.scrollTo({ top:0, behavior:'smooth' });
+  return false;
+}
+function bldSend(goBuild){
+  if (!bld.lines.length || !bldCheckInfo()) return;
+  clearAll();
+  Object.keys(checked).forEach(k => checked[k] = false);
+  bld.lines.forEach(l => {
+    state[l.id] = Math.min(99, (state[l.id] || 0) + l.qty);
+    const n = (l.note || '').trim(); if (n) itemNotes[l.id].push({ qty:l.qty, text:n });
+  });
+  DISHES.forEach(d => { const input = document.getElementById('qty_' + d.id); if (input) input.value = state[d.id]; });
+  updateCount(); updatePrintHeaders();
+  const n = DISHES.filter(d => state[d.id] > 0).length;
+  document.getElementById('loaded-banner-text').innerHTML = `<b>Sent ${n} item${n === 1 ? '' : 's'}</b> from the guest build for ${bld.guests} guests. Change anything below, then view the Build Sheet.`;
+  document.getElementById('loaded-banner').hidden = false;
+  setMode('manual');
+  if (goBuild) switchTab('build'); else window.scrollTo({ top:0, behavior:'smooth' });
+}
+/* a clean summary the GM can hand or email to the guest: what is coming and how many it feeds, no prices */
+function bldQuote(){
+  if (!bld.lines.length || !bldCheckInfo()) return;
+  const name = document.getElementById('order-name').value.trim();
+  const date = fmtDate(document.getElementById('order-date').value), time = fmtTime(document.getElementById('order-time').value);
+  let h = `<div class="quote"><div class="q-head"><div class="q-brand">MORNING BELLE<small>CATERING</small></div>
+    <div class="q-meta"><b>${esc(name)}</b><br>${esc(date)} at ${esc(time)}<br>${bld.guests} guests</div></div>
+    <div class="q-title">Your Morning Belle spread</div>
+    <div class="q-sub">Planned for ${bld.guests} guests. Each tray serves 4 to 6.</div>`;
+  ROLES.forEach(r => {
+    const rows = bld.lines.filter(l => roleOf(DISH_BY_ID[l.id]) === r.key); if (!rows.length) return;
+    h += `<div class="q-cat">${r.label}</div>`;
+    rows.forEach(l => { const d = DISH_BY_ID[l.id], sv = servesOf(d);
+      h += `<div class="q-item"><span class="q-qty">${l.qty}×</span><span class="q-name">${esc(shortName(d).replace(/\s*\(.*\)/,''))}${l.note ? `<small>${esc(l.note)}</small>` : ''}</span>
+        <span class="q-serves">${r.key === 'drink' ? `${l.qty * sv} cups` : `serves ${l.qty * 4} to ${l.qty * 6}`}</span></div>`; });
+  });
+  h += `<div class="q-foot">${document.getElementById('plates-check').checked ? 'Plates, napkins, and silverware included. ' : ''}Your Morning Belle team will confirm final details and pricing before your order is placed. Questions? Call your Morning Belle location anytime.</div></div>`;
+  document.getElementById('panel-quote').innerHTML = h;
+  printPanels('print-quote', 'order');
+  setMode('builder');
+}
 
 // ── INIT ─────────────────────────────────────────────────
 buildOrderEntry();

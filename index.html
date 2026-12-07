@@ -504,6 +504,20 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
 .q-serves{font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
 .q-foot{margin-top:26px;padding-top:12px;border-top:3px solid var(--mb-green);font-size:11.5px;color:var(--ink-soft);line-height:1.6}
 
+.bld-estimate{max-width:920px;padding:16px 20px;margin:4px 0 6px;background:linear-gradient(158deg,rgba(255,236,200,.85),rgba(255,245,224,.7))}
+.est-label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a5108}
+.est-main{font-family:var(--brand);font-size:28px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.est-main span{font-family:var(--ui);font-size:13px;font-weight:600;color:var(--ink-soft)}
+.est-note{font-size:11.5px;font-weight:600;color:#8a5108;margin-top:4px}
+.est-line{font-weight:700;color:var(--ink-soft)}
+.q-price{min-width:70px;text-align:right;font-size:12px;font-weight:700}
+.q-badge{font-family:var(--ui);font-size:10px;font-weight:800;letter-spacing:.14em;color:#8a5108;background:#ffeccc;border:1px solid #fbaf41;border-radius:999px;padding:3px 9px;vertical-align:middle;margin-left:8px}
+.q-total{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;border:2px solid #fbaf41;border-radius:10px;background:#fff7e8}
+.q-total-label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a5108}
+.q-total-sub{font-size:12px;color:var(--ink-soft)}
+.q-total-amt{font-family:var(--brand);font-size:26px;font-weight:700}
+.q-estimate{font-size:11.5px;font-weight:600;color:#8a5108;margin-top:8px;line-height:1.5}
+
 /* ── Responsive ───────────────────────────────────────── */
 @media(max-width:640px){
   .top-bar{padding:14px 16px}
@@ -687,6 +701,7 @@ body{margin:0;font-family:var(--ui);color:var(--ink);font-size:13px;overflow-x:h
       </div>
       <div class="bld-meters glass" id="bld-meters"></div>
       <div id="bld-groups"></div>
+      <div class="bld-estimate glass" id="bld-estimate"></div>
       <div class="review-actions">
         <button class="btn btn-primary" onclick="bldSend(true)">Send to Kitchen and View Build Sheet →</button>
         <button class="btn btn-green" onclick="bldQuote()">Guest Summary PDF</button>
@@ -2917,6 +2932,17 @@ function guestsFromTop(v){
   if (orderMode === 'builder'){ clearTimeout(guestsFromTop.t); guestsFromTop.t = setTimeout(bldStart, 350); }
   else bld.started = false;
 }
+/* estimate from the catering trifold prices; tax, delivery, and gratuity not included */
+function priceOf(id){ return (ORDER_NAMES[id] || {}).price || 0; }
+function money(v){ return '$' + v.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }); }
+function bldEstimate(){ return bld.lines.reduce((s, l) => s + priceOf(l.id) * l.qty, 0); }
+function renderEstimate(){
+  const el = document.getElementById('bld-estimate'); if (!el) return;
+  const t = bldEstimate(), g = bld.guests;
+  el.innerHTML = `<div class="est-label">Estimated food total</div>
+    <div class="est-main">${money(t)}<span>about ${money(g ? t / g : 0)} per guest</span></div>
+    <div class="est-note">Estimate only, from catering menu prices. Tax, delivery fees, and gratuity are not included. Final pricing comes from Toast when the order is placed.</div>`;
+}
 function bldStyle(k){ bld.style = k; bldStart(); }
 function bldToggle(k){ bld.opts[k] = !bld.opts[k]; bldStart(); }
 function bldQty(i, d){ const l = bld.lines[i]; if (!l) return; l.qty = Math.max(1, Math.min(99, l.qty + d)); renderBuilder(); }
@@ -2927,6 +2953,7 @@ function bldRemove(i){ bld.lines.splice(i, 1); renderBuilder(); }
 function bldAdd(sel){ if (!sel.value) return; const d = DISH_BY_ID[sel.value]; bld.lines.push({ id:d.id, qty:1, note:'' }); renderBuilder(); }
 function roleServings(role){ return bld.lines.filter(l => roleOf(DISH_BY_ID[l.id]) === role).reduce((s, l) => s + l.qty * servesOf(DISH_BY_ID[l.id]), 0); }
 function renderMeters(){
+  renderEstimate();
   const g = bld.guests;
   document.getElementById('bld-meters').innerHTML = ROLES.filter(r => (r.key !== 'pastry' || bld.opts.pastry || roleServings('pastry')) && (r.key !== 'drink' || bld.opts.drinks || roleServings('drink'))).map(r => {
     const have = roleServings(r.key), need = r.target(g), pct = need ? have / need : 0;
@@ -2961,7 +2988,7 @@ function renderBuilder(){
         return `<div class="bld-row">
           <div class="rv-main">
             <select class="rv-select" aria-label="Swap item" onchange="bldSwap(${i},this.value)">${roleOptions(r.key, l.id)}</select>
-            <div class="bld-serves">${r.key === 'drink' ? `${sv} cup${sv > 1 ? 's' : ''} each, ${l.qty * sv} total` : `Serves about ${sv === 1 ? '1 each' : '4 to 6 each'}, ${l.qty * sv} servings`}</div>
+            <div class="bld-serves">${r.key === 'drink' ? `${sv} cup${sv > 1 ? 's' : ''} each, ${l.qty * sv} total` : `Serves about ${sv === 1 ? '1 each' : '4 to 6 each'}, ${l.qty * sv} servings`}<b class="est-line"> · est. ${money(priceOf(l.id) * l.qty)}</b></div>
             ${noteInput('bld', i, l.note)}
           </div>
           <div class="rv-ctrls">${qtyCtl('bld', i, l.qty)}<button class="rv-x" type="button" onclick="bldRemove(${i})" aria-label="Remove">×</button></div>
@@ -3003,16 +3030,19 @@ function bldQuote(){
   const date = fmtDate(document.getElementById('order-date').value), time = fmtTime(document.getElementById('order-time').value);
   let h = `<div class="quote"><div class="q-head"><div class="q-brand">MORNING BELLE<small>CATERING</small></div>
     <div class="q-meta"><b>${esc(name)}</b><br>${esc(date)} at ${esc(time)}<br>${bld.guests} guests</div></div>
-    <div class="q-title">Your Morning Belle spread</div>
+    <div class="q-title">Your Morning Belle spread <span class="q-badge">ESTIMATE</span></div>
     <div class="q-sub">Planned for ${bld.guests} guests. Each tray serves 4 to 6.</div>`;
   ROLES.forEach(r => {
     const rows = bld.lines.filter(l => roleOf(DISH_BY_ID[l.id]) === r.key); if (!rows.length) return;
     h += `<div class="q-cat">${r.label}</div>`;
     rows.forEach(l => { const d = DISH_BY_ID[l.id], sv = servesOf(d);
       h += `<div class="q-item"><span class="q-qty">${l.qty}×</span><span class="q-name">${esc(shortName(d).replace(/\s*\(.*\)/,''))}${l.note ? `<small>${esc(l.note)}</small>` : ''}</span>
-        <span class="q-serves">${r.key === 'drink' ? `${l.qty * sv} cups` : `serves ${l.qty * 4} to ${l.qty * 6}`}</span></div>`; });
+        <span class="q-serves">${r.key === 'drink' ? `${l.qty * sv} cups` : `serves ${l.qty * 4} to ${l.qty * 6}`}</span><span class="q-price">${money(priceOf(l.id) * l.qty)}</span></div>`; });
   });
-  h += `<div class="q-foot">${document.getElementById('plates-check').checked ? 'Plates, napkins, and silverware included. ' : ''}Your Morning Belle team will confirm final details and pricing before your order is placed. Questions? Call your Morning Belle location anytime.</div></div>`;
+  const est = bldEstimate();
+  h += `<div class="q-total"><div><div class="q-total-label">Estimated food total</div><div class="q-total-sub">About ${money(bld.guests ? est / bld.guests : 0)} per guest</div></div><div class="q-total-amt">${money(est)}</div></div>
+    <div class="q-estimate">This is an estimate, not a final quote. Prices are from our current catering menu. Tax, delivery fees, and gratuity are not included. Your Morning Belle team will confirm final pricing before your order is placed.</div>`;
+  h += `<div class="q-foot">${document.getElementById('plates-check').checked ? 'Plates, napkins, and silverware included. ' : ''}Questions? Call your Morning Belle location anytime.</div></div>`;
   document.getElementById('panel-quote').innerHTML = h;
   printPanels('print-quote', 'order');
   setMode('builder');

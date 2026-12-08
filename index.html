@@ -1976,16 +1976,50 @@ function findTableHeader(rows){
     if (!isHeaderRow(rows[i])) continue;
     const cells = rows[i].cells;
     const modCell = cells.find(c => /^(modifiers?|mods|options|special instructions?|instructions|notes|comments|special requests?)$/i.test(c.t.trim().replace(/[:：]$/,'')));
-    return { i, modX: modCell ? modCell.x0 : null };
+    const itemCell = cells.find(c => /^(item|items|menu item|product)$/i.test(c.t.trim().replace(/[:：]$/,'')));
+    const qtyCell = cells.find(c => /^(qty|quantity|qnty)$/i.test(c.t.trim().replace(/[:：]$/,'')));
+    /* invoice layout: the quantity column sits to the right of the item name */
+    const qtyAfter = !!(itemCell && qtyCell && qtyCell.x0 > itemCell.x0);
+    return { i, modX: modCell ? modCell.x0 : null, itemX: itemCell ? itemCell.x0 : null, qtyX: qtyCell ? qtyCell.x0 : null, qtyAfter };
   }
   return null;
 }
+/* Toast invoice: Item | (modifiers, no heading) | Qty | Unit Price | Amount.
+   The row carrying the quantity starts an item; lines under it are its description or modifiers. */
+function invoiceLines(rows, hdr, W){
+  const qtyL = hdr.qtyX - W * 0.04, qtyR = hdr.qtyX + W * 0.05;
+  const modL = hdr.itemX + (hdr.qtyX - hdr.itemX) * 0.5;
+  const lines = []; let cur = null, end = rows.length, modRight = 0;
+  for (let r = hdr.i + 1; r < rows.length; r++){
+    const row = rows[r], text = row.cells.map(c => c.t).join(' ').replace(/\s+/g,' ').trim();
+    if (isHeaderRow(row) || /^created\b/i.test(text) || /^(?:page )?\d+ of \d+$/i.test(text)) continue;
+    if (/^(sub ?total|total|tax|tip|gratuity|payment|balance|amount due|delivery fee|service charge|discount)\b/i.test(text)){ end = r; break; }
+    const qtyCell = row.cells.find(c => c.x0 >= qtyL && c.x0 <= qtyR && /^\d{1,3}$/.test(c.t.trim()));
+    const left = row.cells.filter(c => c.x0 < qtyL);
+    const main = left.filter(c => c.x0 < modL), mods = left.filter(c => c.x0 >= modL);
+    const mainText = main.map(c => c.t).join(' ').replace(/\s+/g,' ').trim();
+    mods.forEach(c => { modRight = Math.max(modRight, c.x1); });
+    if (qtyCell && mainText){
+      cur = { qty:+qtyCell.t, name:mainText, desc:[], modCells:mods.slice(), src:[rowText(row)] };
+      lines.push(cur); continue;
+    }
+    if (!cur) continue;
+    if (mainText) cur.desc.push(mainText);
+    cur.modCells.push(...mods);
+    cur.src.push(rowText(row));
+  }
+  return { lines, end, modRight };
+}
 function parseTable(rows, hdr, W){
   const tol = W * 0.02;
-  const colRight = Math.max(...rows.flatMap(r => r.cells.map(c => c.x1)));
-  const lines = []; let cur = null, end = rows.length, lastRow = rows[hdr.i];
+  let colRight = Math.max(...rows.flatMap(r => r.cells.map(c => c.x1)));
+  let lines = []; let cur = null, end = rows.length, lastRow = rows[hdr.i];
   const isMod = c => hdr.modX != null && c.x0 >= hdr.modX - tol;
-  for (let r = hdr.i + 1; r < rows.length; r++){
+  if (hdr.qtyAfter){
+    const inv = invoiceLines(rows, hdr, W);
+    lines = inv.lines; end = inv.end; colRight = inv.modRight || colRight;
+  }
+  for (let r = hdr.i + 1; !hdr.qtyAfter && r < rows.length; r++){
     const row = rows[r];
     const main = row.cells.filter(c => !isMod(c)), mods = row.cells.filter(isMod);
     const mainText = main.map(c => c.t).join(' ').replace(/\s+/g,' ').trim();
@@ -2133,7 +2167,7 @@ function parseOrderLines(lines){
 const INFO_LABELS = [
   ['event',    ['event name','event title','event','catering name','order name','party name','booking name','reservation name','occasion']],
   ['company',  ['company','company name','organization','organisation','business','business name','account']],
-  ['customer', ['customer','customer name','client','client name','guest name','ordered by','order for','placed by','on behalf of','recipient','pickup name','pick up name','full name','name']],
+  ['customer', ['bill to','billed to','customer','customer name','client','client name','guest name','ordered by','order for','placed by','on behalf of','recipient','pickup name','pick up name','full name','name']],
   ['contact',  ['contact','contact name','point of contact','onsite contact','on site contact']],
   ['first',    ['first name']], ['last', ['last name']],
   ['guests',   ['guest count','guests','number of guests','no of guests','of guests','number of people','how many guests','expected guests','estimated guests','estimated guest count','est guests','total guests','headcount','head count','party size','attendees','attendance','people','servings','covers','pax','guest']],
@@ -2560,7 +2594,7 @@ function buildReview(rows, names){
     rows.forEach((row, r) => {
       if (r < res.end || P.used.has(r)) return;
       const t = rowText(row).replace(/\s{3,}/g,'  ');
-      if (letters(t) >= 3 && !FOOTER_RE.test(t) && !TOTAL_RE.test(t) && !labelOf(t) && !/(plates?|utensils?|silverware|napkins)/i.test(t)) unused.push({ text:t, li:r });
+      if (letters(t) >= 3 && !FOOTER_RE.test(t) && !/^pay this invoice/i.test(t) && !TOTAL_RE.test(t) && !labelOf(t) && !/(plates?|utensils?|silverware|napkins)/i.test(t)) unused.push({ text:t, li:r });
     });
   } else {
     res = parseOrderLines(lines);
